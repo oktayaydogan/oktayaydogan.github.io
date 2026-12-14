@@ -39,6 +39,18 @@ code{background:#0f1013;border:1px solid #2a2e35;border-radius:6px;padding:2px 6
 .muted{color:var(--mut);font-size:14px}a{color:var(--a)}
 footer{margin-top:56px;color:var(--mut);font-size:14px}
 @media(max-width:600px){.icon{width:84px;height:84px;border-radius:20px}h1{font-size:32px}.shot img{height:190px}}
+
+.lb{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;z-index:50;flex-direction:column}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:80vh;border-radius:12px;box-shadow:0 20px 60px #000;user-select:none;-webkit-user-drag:none}
+.lb .cap{margin-top:14px;color:#d9dce1;font-size:15px;text-align:center}
+.lb .cnt{color:#8a8f98;font-size:13px;margin-left:8px}
+.lb button{position:absolute;background:#1f2228cc;border:1px solid #2e323a;color:#eee;width:52px;height:52px;border-radius:50%;font-size:26px;cursor:pointer;display:grid;place-items:center}
+.lb button:hover{background:#f2b233;color:#16181c}
+.lb .x{top:18px;right:18px;font-size:22px}.lb .pv{left:18px;top:50%;transform:translateY(-50%)}.lb .nx{right:18px;top:50%;transform:translateY(-50%)}
+.lb .dots{display:flex;gap:8px;margin-top:12px}.lb .dots i{width:8px;height:8px;border-radius:50%;background:#444}.lb .dots i.on{background:#f2b233}
+.shot{cursor:zoom-in}.shot img{transition:transform .15s}.shot:hover img{transform:translateY(-3px)}
+@media(max-width:600px){.lb button.pv,.lb button.nx{display:none}}
 </style>
 </head>
 <body>
@@ -48,14 +60,14 @@ footer{margin-top:56px;color:var(--mut);font-size:14px}
 <header class="top"><img class="icon" src="logo.svg" alt="">
 <div><h1>Halogen</h1><p class="dev">Oktay Aydoğan</p><p class="sub">TV karartma · Mavi ışık filtresi · Uyku zamanlayıcısı</p><div class="chips"><span class=chip>Ücretsiz</span><span class=chip>Reklamsız</span><span class=chip>Hesap yok</span><span class=chip>Android TV · Google TV</span></div></div></header>
 <div class="cta"><a class="btn" href="halogen.apk" download>APK'yı indir</a><span class="soon">Google Play'de yakında</span><p class="dlnote">Sürüm 1.0.1 · 133 KB · Android 8 ve üstü</p></div>
-<div class="gallery"><a class="shot" href="img/tr-1-main.jpg" target="_blank"><img src="img/tr-1-main.jpg" alt="Parlaklık ve mavi ışık filtresi" loading="lazy"><span>Parlaklık ve mavi ışık filtresi</span></a>
-<a class="shot" href="img/tr-0-sleep.jpg" target="_blank"><img src="img/tr-0-sleep.jpg" alt="Uyku zamanlayıcısı TV'yi kapatır" loading="lazy"><span>Uyku zamanlayıcısı TV'yi kapatır</span></a>
-<a class="shot" href="img/tr-2-menu.jpg" target="_blank"><img src="img/tr-2-menu.jpg" alt="Menü" loading="lazy"><span>Menü</span></a>
-<a class="shot tall" href="img/tr-6-phone-page.jpg" target="_blank"><img src="img/tr-6-phone-page.jpg" alt="Telefondan ayarlayın" loading="lazy"><span>Telefondan ayarlayın</span></a>
-<a class="shot" href="img/tr-3-settings.jpg" target="_blank"><img src="img/tr-3-settings.jpg" alt="Gündüz, akşam, gece ayarları" loading="lazy"><span>Gündüz, akşam, gece ayarları</span></a>
-<a class="shot" href="img/tr-4-phone.jpg" target="_blank"><img src="img/tr-4-phone.jpg" alt="QR ile eşleştirme" loading="lazy"><span>QR ile eşleştirme</span></a>
-<a class="shot" href="img/tr-5-setup.jpg" target="_blank"><img src="img/tr-5-setup.jpg" alt="Adım adım kurulum" loading="lazy"><span>Adım adım kurulum</span></a></div>
-<p class="hint">Büyütmek için dokunun</p>
+<div class="gallery"><a class="shot" href="img/tr-1-main.jpg"><img src="img/tr-1-main.jpg" alt="Parlaklık ve mavi ışık filtresi" loading="lazy"><span>Parlaklık ve mavi ışık filtresi</span></a>
+<a class="shot" href="img/tr-0-sleep.jpg"><img src="img/tr-0-sleep.jpg" alt="Uyku zamanlayıcısı TV'yi kapatır" loading="lazy"><span>Uyku zamanlayıcısı TV'yi kapatır</span></a>
+<a class="shot" href="img/tr-2-menu.jpg"><img src="img/tr-2-menu.jpg" alt="Menü" loading="lazy"><span>Menü</span></a>
+<a class="shot tall" href="img/tr-6-phone-page.jpg"><img src="img/tr-6-phone-page.jpg" alt="Telefondan ayarlayın" loading="lazy"><span>Telefondan ayarlayın</span></a>
+<a class="shot" href="img/tr-3-settings.jpg"><img src="img/tr-3-settings.jpg" alt="Gündüz, akşam, gece ayarları" loading="lazy"><span>Gündüz, akşam, gece ayarları</span></a>
+<a class="shot" href="img/tr-4-phone.jpg"><img src="img/tr-4-phone.jpg" alt="QR ile eşleştirme" loading="lazy"><span>QR ile eşleştirme</span></a>
+<a class="shot" href="img/tr-5-setup.jpg"><img src="img/tr-5-setup.jpg" alt="Adım adım kurulum" loading="lazy"><span>Adım adım kurulum</span></a></div>
+<p class="hint">Büyütmek için tıklayın</p>
 <section><h2>Bu uygulama hakkında</h2><p class="lead">Gece TV çok mu parlak? Halogen ekranı karartır, mavi ışığı azaltır ve saatinize göre kendisi ayarlar. Uyku zamanlayıcısı bitince görüntüyü ve sesi yavaşça kısar, sonra TV'yi kapatır.</p><ul class="feats"><li><b>Parlaklık</b><span>TV'nin en düşük ayarından da karanlık yapın.</span></li><li><b>Mavi ışık filtresi</b><span>Renk sıcaklığını 1000 K ile 5000 K arasında seçin, filtre gücünü ayarlayın.</span></li><li><b>Saate göre otomatik</b><span>Gündüz, akşam ve gece için ayrı ayar. Akşam gün batımında başlar; isterseniz önce ya da sonra.</span></li><li><b>Yumuşak geçiş</b><span>Her bölüm 1 dakika ile 3 saat arasında yavaşça başlar, göz fark etmez.</span></li><li><b>Hafta sonu</b><span>Cuma ve cumartesi gecesi için ayrı başlangıç saati.</span></li><li><b>Uyku zamanlayıcısı</b><span>15–90 dakikada görüntü kararır, ses kısılır, sonra TV kapanır. Son dakikada iptal için bir tuşa basmanız yeter. İsterseniz her gece belli saatte kendisi başlar.</span></li><li><b>Telefondan ayarlayın</b><span>TV'deki QR kodu okutun, ayarlar telefonunuzda açılır. Uygulama kurmanız gerekmez.</span></li><li><b>Kumanda kolay</b><span>Hangi tuşun ne yaptığı ekranda çizili. Türkçe ve İngilizce.</span></li></ul><p class="muted">TV'nin kendi arka ışığını değiştirmez; ekranın üzerine yarı saydam bir katman çizer.</p></section>
 <section><h2>Veri güvenliği</h2><div class="safe"><div><b>Veri toplanmaz</b><span>Hesap, reklam, analiz aracı yok.</span></div><div><b>Veri paylaşılmaz</b><span>Uygulama internete bağlanmaz.</span></div><div><b>Konum cihazda kalır</b><span>Yalnızca gün batımı saati için, isteğe bağlı.</span></div></div></section>
 <section><h2>TV'ye nasıl kurulur?</h2><ol class="steps"><li>TV'de Google Play'den <b>Downloader</b> uygulamasını kurun (AFTVnews).</li><li>Downloader'ı açın, adres kutusuna şunu yazın:<br><code>oktayaydogan.github.io/halogen/halogen.apk</code></li><li>İndirme bitince <b>Yükle</b>'ye basın. TV izin isterse Downloader için "bilinmeyen uygulamaları yükle" iznini açın.</li><li>Halogen'i açın; ilk açılışta iki izni adım adım anlatır.</li></ol></section>
@@ -68,14 +80,14 @@ footer{margin-top:56px;color:var(--mut);font-size:14px}
 <header class="top"><img class="icon" src="logo.svg" alt="">
 <div><h1>Halogen</h1><p class="dev">Oktay Aydoğan</p><p class="sub">TV dimmer · Blue light filter · Sleep timer</p><div class="chips"><span class=chip>Free</span><span class=chip>No ads</span><span class=chip>No account</span><span class=chip>Android TV · Google TV</span></div></div></header>
 <div class="cta"><a class="btn" href="halogen.apk" download>Download APK</a><span class="soon">Coming soon to Google Play</span><p class="dlnote">Version 1.0.1 · 133 KB · Android 8 and up</p></div>
-<div class="gallery"><a class="shot" href="img/en-1-main.jpg" target="_blank"><img src="img/en-1-main.jpg" alt="Brightness and blue light filter" loading="lazy"><span>Brightness and blue light filter</span></a>
-<a class="shot" href="img/en-0-sleep.jpg" target="_blank"><img src="img/en-0-sleep.jpg" alt="The sleep timer turns the TV off" loading="lazy"><span>The sleep timer turns the TV off</span></a>
-<a class="shot" href="img/en-2-menu.jpg" target="_blank"><img src="img/en-2-menu.jpg" alt="Menu" loading="lazy"><span>Menu</span></a>
-<a class="shot tall" href="img/en-6-phone-page.jpg" target="_blank"><img src="img/en-6-phone-page.jpg" alt="Control it from your phone" loading="lazy"><span>Control it from your phone</span></a>
-<a class="shot" href="img/en-3-settings.jpg" target="_blank"><img src="img/en-3-settings.jpg" alt="Day, evening and night settings" loading="lazy"><span>Day, evening and night settings</span></a>
-<a class="shot" href="img/en-4-phone.jpg" target="_blank"><img src="img/en-4-phone.jpg" alt="Pair with a QR code" loading="lazy"><span>Pair with a QR code</span></a>
-<a class="shot" href="img/en-5-setup.jpg" target="_blank"><img src="img/en-5-setup.jpg" alt="Step-by-step setup" loading="lazy"><span>Step-by-step setup</span></a></div>
-<p class="hint">Tap to enlarge</p>
+<div class="gallery"><a class="shot" href="img/en-1-main.jpg"><img src="img/en-1-main.jpg" alt="Brightness and blue light filter" loading="lazy"><span>Brightness and blue light filter</span></a>
+<a class="shot" href="img/en-0-sleep.jpg"><img src="img/en-0-sleep.jpg" alt="The sleep timer turns the TV off" loading="lazy"><span>The sleep timer turns the TV off</span></a>
+<a class="shot" href="img/en-2-menu.jpg"><img src="img/en-2-menu.jpg" alt="Menu" loading="lazy"><span>Menu</span></a>
+<a class="shot tall" href="img/en-6-phone-page.jpg"><img src="img/en-6-phone-page.jpg" alt="Control it from your phone" loading="lazy"><span>Control it from your phone</span></a>
+<a class="shot" href="img/en-3-settings.jpg"><img src="img/en-3-settings.jpg" alt="Day, evening and night settings" loading="lazy"><span>Day, evening and night settings</span></a>
+<a class="shot" href="img/en-4-phone.jpg"><img src="img/en-4-phone.jpg" alt="Pair with a QR code" loading="lazy"><span>Pair with a QR code</span></a>
+<a class="shot" href="img/en-5-setup.jpg"><img src="img/en-5-setup.jpg" alt="Step-by-step setup" loading="lazy"><span>Step-by-step setup</span></a></div>
+<p class="hint">Click to enlarge</p>
 <section><h2>About this app</h2><p class="lead">TV too bright at night? Halogen dims the screen, filters blue light and adjusts itself on a schedule. When the sleep timer ends it slowly fades the picture and the sound, then turns the TV off.</p><ul class="feats"><li><b>Brightness</b><span>Go darker than your TV's lowest setting.</span></li><li><b>Blue light filter</b><span>Pick a colour temperature from 1000 K to 5000 K and set the strength.</span></li><li><b>Automatic schedule</b><span>Separate day, evening and night settings. Evening follows sunset, earlier or later if you like.</span></li><li><b>Smooth transitions</b><span>Each part fades in over 1 minute to 3 hours, too slow to notice.</span></li><li><b>Weekends</b><span>A separate start time for Friday and Saturday nights.</span></li><li><b>Sleep timer</b><span>In 15–90 minutes the picture dims, the volume goes down, then the TV turns off. Press any key in the last minute to cancel. It can also start by itself every night.</span></li><li><b>Control from your phone</b><span>Scan the QR code on the TV and the settings open on your phone. No app to install.</span></li><li><b>Easy with a remote</b><span>The screen shows what each key does. Turkish and English.</span></li></ul><p class="muted">It doesn't change your TV's backlight; it draws a translucent layer over the picture.</p></section>
 <section><h2>Data safety</h2><div class="safe"><div><b>No data collected</b><span>No account, ads or analytics.</span></div><div><b>No data shared</b><span>The app doesn't connect to the internet.</span></div><div><b>Location stays on the device</b><span>Only for sunset time, optional.</span></div></div></section>
 <section><h2>How to install on your TV</h2><ol class="steps"><li>On the TV, install <b>Downloader</b> (by AFTVnews) from Google Play.</li><li>Open Downloader and type this address:<br><code>oktayaydogan.github.io/halogen/halogen.apk</code></li><li>When the download finishes, press <b>Install</b>. If asked, allow Downloader to install unknown apps.</li><li>Open Halogen; the first run walks you through two permissions.</li></ol></section>
@@ -84,4 +96,25 @@ footer{margin-top:56px;color:var(--mut);font-size:14px}
 <section><h2>File details</h2><div class="info"><div><span>Version</span><b>1.0.1</b></div><div><span>Size</span><b>133 KB</b></div><div><span>Requires Android</span><b>8.0 and up</b></div><div><span>Languages</span><b>Türkçe, English</b></div><div><span>Developer</span><b>Oktay Aydoğan</b></div></div><p class="muted sha">SHA-256: <code>27eb9d32d00d8eeb2e082c8ad88162a39630ca92e1f77a0a44aeabf7e2722c54</code></p></section>
 <footer><a href="privacy/">Privacy policy</a> · <a href="../">Oktay Aydoğan</a> · <a href="mailto:aydoganooktay@gmail.com">Contact</a></footer>
 </div>
-</main></body></html>
+</main>
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+<button class="x" aria-label="Kapat / Close">✕</button><button class="pv" aria-label="Önceki / Previous">‹</button><button class="nx" aria-label="Sonraki / Next">›</button>
+<img alt=""><div class="cap"><span class="t"></span><span class="cnt"></span></div><div class="dots"></div></div>
+<script>
+(function(){
+var lb=document.getElementById('lb'),im=lb.querySelector('img'),t=lb.querySelector('.t'),cn=lb.querySelector('.cnt'),dots=lb.querySelector('.dots'),list=[],i=0,sx=null;
+function cur(){var l=document.documentElement.getAttribute('data-lang')||'tr';return Array.prototype.slice.call(document.querySelectorAll('.'+l+' .gallery .shot'));}
+function show(n){i=(n+list.length)%list.length;var a=list[i];im.src=a.getAttribute('href');im.alt=a.querySelector('span').textContent;t.textContent=im.alt;cn.textContent=(i+1)+' / '+list.length;
+ dots.innerHTML=list.map(function(_,k){return '<i'+(k==i?' class=on':'')+'></i>'}).join('');}
+function open(a){list=cur();lb.classList.add('on');document.body.style.overflow='hidden';show(list.indexOf(a));}
+function close(){lb.classList.remove('on');document.body.style.overflow='';}
+document.querySelectorAll('.gallery .shot').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(a)})});
+lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=function(e){e.stopPropagation();show(i-1)};lb.querySelector('.nx').onclick=function(e){e.stopPropagation();show(i+1)};
+lb.addEventListener('click',function(e){if(e.target===lb)close()});
+im.addEventListener('click',function(e){e.stopPropagation();show(i+1)});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key=='Escape')close();if(e.key=='ArrowRight')show(i+1);if(e.key=='ArrowLeft')show(i-1)});
+lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){if(sx==null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)show(i+(d<0?1:-1));sx=null});
+})();
+</script>
+</body></html>
