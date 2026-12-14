@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<defs>
+<radialGradient id="glow" cx="50" cy="70" r="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient>
+<linearGradient id="warm" x1="20" y1="40" x2="80" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#e0821c"/></linearGradient>
+<clipPath id="cp"><rect x="21" y="27" width="58" height="36" rx="4"/></clipPath>
+</defs>
+<rect x="18" y="24" width="64" height="42" rx="6" fill="#0c0d10"/>
+<g clip-path="url(#cp)"><circle cx="50" cy="70" r="30" fill="url(#warm)" opacity=".95"/><circle cx="50" cy="70" r="44" fill="url(#glow)"/></g>
+<rect x="18" y="24" width="64" height="42" rx="6" fill="none" stroke="#e9e3d6" stroke-opacity=".85" stroke-width="3"/>
+<path d="M40 76 H60" stroke="#b8b2a6" stroke-width="3" stroke-linecap="round"/>
+</svg>
