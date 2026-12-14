@@ -5,82 +5,83 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Halogen</title>
 <meta name="description" content="Free, ad-free screen dimmer, blue light filter and sleep timer for Android TV and Google TV.">
+<meta property="og:title" content="Halogen"><meta property="og:image" content="https://oktayaydogan.github.io/halogen/img/en-1-main.jpg">
 <script src="../lang.js"></script>
 <link rel="stylesheet" href="../lang.css">
 <style>
-  :root{color-scheme:dark}
-  body{margin:0;background:#16181c;color:#e8e8e8;font:17px/1.6 -apple-system,system-ui,sans-serif;position:relative}
-  main{max-width:720px;margin:auto;padding:40px 20px 72px}
-  .head{display:flex;align-items:center;gap:18px}.head img{width:72px;height:72px;border-radius:16px;background:linear-gradient(180deg,#23262d,#15171b)}
-  h1{font-size:34px;margin:0}.sub{color:#8a8f98;margin:2px 0 0}
-  h2{font-size:20px;margin:40px 0 10px;color:#f2b233}
-  p,li{color:#cfcfcf}ul,ol{padding-left:22px}li{margin:6px 0}
-  a{color:#f2b233}
-  .btn{display:inline-block;margin-top:26px;background:#f2b233;color:#16181c;font-weight:700;padding:14px 26px;border-radius:999px;text-decoration:none}
-  .note{background:#1f2228;border:1px solid #2e323a;border-radius:12px;padding:14px 16px;margin-top:18px;font-size:15px;color:#b9bec7}
-  code{background:#0f1013;border:1px solid #2a2e35;border-radius:6px;padding:2px 6px;font-size:14px;word-break:break-all}
-  .muted{color:#8a8f98;font-size:14px}
+:root{color-scheme:dark;--a:#f2b233;--bg:#16181c;--card:#1f2228;--line:#2e323a;--mut:#8a8f98}
+body{margin:0;background:var(--bg);color:#e8e8e8;font:16px/1.6 -apple-system,system-ui,sans-serif;position:relative}
+main{max-width:1000px;margin:auto;padding:48px 24px 80px}
+.top{display:flex;gap:24px;align-items:center}
+.icon{width:120px;height:120px;border-radius:26px;background:linear-gradient(180deg,#23262d,#15171b);box-shadow:0 8px 30px #0008;flex:none}
+h1{font-size:40px;margin:0;line-height:1.1}.dev{margin:4px 0 0;color:var(--a);font-weight:600}.sub{margin:2px 0 10px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:#cfd2d8}
+.cta{margin:28px 0 8px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn{background:var(--a);color:#16181c;font-weight:700;padding:13px 30px;border-radius:999px;text-decoration:none}
+.soon{color:var(--mut);font-size:14px;border:1px dashed var(--line);border-radius:999px;padding:8px 16px}
+.dlnote{flex-basis:100%;margin:0;color:var(--mut);font-size:13px}
+.gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 0 10px;margin:0 -24px;padding-left:24px;padding-right:24px}
+.shot{flex:none;scroll-snap-align:start;text-decoration:none;color:var(--mut);font-size:13px}
+.shot img{display:block;height:280px;width:auto;border-radius:12px;border:1px solid var(--line);background:#000}
+.shot span{display:block;margin-top:6px}
+.hint{color:#5c616b;font-size:12px;margin:0}
+section{margin-top:40px}h2{font-size:22px;margin:0 0 12px}
+.lead{font-size:18px;color:#d9dce1}
+.feats{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.feats li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.feats b{display:block;color:var(--a);margin-bottom:2px}.feats span{color:#cfcfcf;font-size:15px}
+.safe{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.safe b{display:block}.safe span{color:var(--mut);font-size:14px}
+.steps li,.perms li{margin:6px 0;color:#cfcfcf}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.info div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.info span{display:block;color:var(--mut);font-size:13px}
+code{background:#0f1013;border:1px solid #2a2e35;border-radius:6px;padding:2px 6px;font-size:13px;word-break:break-all}
+.muted{color:var(--mut);font-size:14px}a{color:var(--a)}
+footer{margin-top:56px;color:var(--mut);font-size:14px}
+@media(max-width:600px){.icon{width:84px;height:84px;border-radius:20px}h1{font-size:32px}.shot img{height:190px}}
 </style>
 </head>
 <body>
 <nav class="lang-switch"><a href="?lang=tr" data-l="tr">TR</a><a href="?lang=en" data-l="en">EN</a></nav>
 <main>
-<div class="head"><img src="logo.svg" alt=""><div><h1>Halogen</h1>
-  <p class="sub tr">TV karartma · Mavi ışık filtresi · Uyku zamanlayıcısı</p>
-  <p class="sub en">TV dimmer · Blue light filter · Sleep timer</p></div></div>
-
 <div class="tr">
-<p style="margin-top:28px">Android TV ve Google TV için. Ekranı TV'nin en düşük ayarından da karanlık yapar, mavi ışığı azaltır, saatinize göre kendisi ayarlar. Uyku zamanlayıcısı bitince görüntüyü ve sesi yavaşça kısar, sonra TV'yi kapatır. Ücretsiz, reklamsız, hesap istemez.</p>
-<a class="btn" href="halogen.apk" download>APK'yı indir · sürüm 1.0.0 · 128 KB</a>
-<div class="note">Uygulama yakında Google Play'de olacak. Şimdilik buradan kurabilirsiniz. Kurmak için TV'de "bilinmeyen uygulamalar" izni gerekir.</div>
-
-<h2>TV'ye nasıl kurulur?</h2>
-<ol>
-  <li>TV'de Google Play'den <b>Downloader</b> uygulamasını kurun (AFTVnews).</li>
-  <li>Downloader'ı açın, adres kutusuna şunu yazın:<br><code>oktayaydogan.github.io/halogen/halogen.apk</code></li>
-  <li>İndirme bitince <b>Yükle</b>'ye basın. TV izin isterse Downloader için "bilinmeyen uygulamaları yükle" iznini açın.</li>
-  <li>Halogen'i açın; ilk açılışta iki izni adım adım anlatır.</li>
-</ol>
-
-<h2>İzinler</h2>
-<ul>
-  <li><b>Diğer uygulamaların üzerinde göster:</b> Karartma katmanı için. Zorunlu.</li>
-  <li><b>Ekranı kilitleme:</b> Uyku zamanlayıcısı bitince TV'yi kapatmak için. İsteğe bağlı.</li>
-  <li><b>Yaklaşık konum:</b> Gün batımı saatini bulmak için. İsteğe bağlı, cihazdan çıkmaz.</li>
-</ul>
-
-<h2>Kaldırmak isterseniz</h2>
-<p>"Ekranı kilitleme" izni açıkken Android uygulamayı kaldırmaya izin vermez. Önce Halogen › Menü › Ayarlar › <b>TV'yi kapat</b> satırında OK'a basıp izni kaldırın, sonra uygulamayı normal şekilde kaldırın.</p>
-
-<h2>Dosya doğrulama</h2>
+<header class="top"><img class="icon" src="logo.svg" alt="">
+<div><h1>Halogen</h1><p class="dev">Oktay Aydoğan</p><p class="sub">TV karartma · Mavi ışık filtresi · Uyku zamanlayıcısı</p><div class="chips"><span class=chip>Ücretsiz</span><span class=chip>Reklamsız</span><span class=chip>Hesap yok</span><span class=chip>Android TV · Google TV</span></div></div></header>
+<div class="cta"><a class="btn" href="halogen.apk" download>APK'yı indir</a><span class="soon">Google Play'de yakında</span><p class="dlnote">Sürüm 1.0.1 · 133 KB · Android 8 ve üstü</p></div>
+<div class="gallery"><a class="shot" href="img/tr-1-main.jpg" target="_blank"><img src="img/tr-1-main.jpg" alt="Parlaklık ve mavi ışık filtresi" loading="lazy"><span>Parlaklık ve mavi ışık filtresi</span></a>
+<a class="shot" href="img/tr-0-sleep.jpg" target="_blank"><img src="img/tr-0-sleep.jpg" alt="Uyku zamanlayıcısı TV'yi kapatır" loading="lazy"><span>Uyku zamanlayıcısı TV'yi kapatır</span></a>
+<a class="shot" href="img/tr-2-menu.jpg" target="_blank"><img src="img/tr-2-menu.jpg" alt="Menü" loading="lazy"><span>Menü</span></a>
+<a class="shot tall" href="img/tr-6-phone-page.jpg" target="_blank"><img src="img/tr-6-phone-page.jpg" alt="Telefondan ayarlayın" loading="lazy"><span>Telefondan ayarlayın</span></a>
+<a class="shot" href="img/tr-3-settings.jpg" target="_blank"><img src="img/tr-3-settings.jpg" alt="Gündüz, akşam, gece ayarları" loading="lazy"><span>Gündüz, akşam, gece ayarları</span></a>
+<a class="shot" href="img/tr-4-phone.jpg" target="_blank"><img src="img/tr-4-phone.jpg" alt="QR ile eşleştirme" loading="lazy"><span>QR ile eşleştirme</span></a>
+<a class="shot" href="img/tr-5-setup.jpg" target="_blank"><img src="img/tr-5-setup.jpg" alt="Adım adım kurulum" loading="lazy"><span>Adım adım kurulum</span></a></div>
+<p class="hint">Büyütmek için dokunun</p>
+<section><h2>Bu uygulama hakkında</h2><p class="lead">Gece TV çok mu parlak? Halogen ekranı karartır, mavi ışığı azaltır ve saatinize göre kendisi ayarlar. Uyku zamanlayıcısı bitince görüntüyü ve sesi yavaşça kısar, sonra TV'yi kapatır.</p><ul class="feats"><li><b>Parlaklık</b><span>TV'nin en düşük ayarından da karanlık yapın.</span></li><li><b>Mavi ışık filtresi</b><span>Renk sıcaklığını 1000 K ile 5000 K arasında seçin, filtre gücünü ayarlayın.</span></li><li><b>Saate göre otomatik</b><span>Gündüz, akşam ve gece için ayrı ayar. Akşam gün batımında başlar; isterseniz önce ya da sonra.</span></li><li><b>Yumuşak geçiş</b><span>Her bölüm 1 dakika ile 3 saat arasında yavaşça başlar, göz fark etmez.</span></li><li><b>Hafta sonu</b><span>Cuma ve cumartesi gecesi için ayrı başlangıç saati.</span></li><li><b>Uyku zamanlayıcısı</b><span>15–90 dakikada görüntü kararır, ses kısılır, sonra TV kapanır. Son dakikada iptal için bir tuşa basmanız yeter. İsterseniz her gece belli saatte kendisi başlar.</span></li><li><b>Telefondan ayarlayın</b><span>TV'deki QR kodu okutun, ayarlar telefonunuzda açılır. Uygulama kurmanız gerekmez.</span></li><li><b>Kumanda kolay</b><span>Hangi tuşun ne yaptığı ekranda çizili. Türkçe ve İngilizce.</span></li></ul><p class="muted">TV'nin kendi arka ışığını değiştirmez; ekranın üzerine yarı saydam bir katman çizer.</p></section>
+<section><h2>Veri güvenliği</h2><div class="safe"><div><b>Veri toplanmaz</b><span>Hesap, reklam, analiz aracı yok.</span></div><div><b>Veri paylaşılmaz</b><span>Uygulama internete bağlanmaz.</span></div><div><b>Konum cihazda kalır</b><span>Yalnızca gün batımı saati için, isteğe bağlı.</span></div></div></section>
+<section><h2>TV'ye nasıl kurulur?</h2><ol class="steps"><li>TV'de Google Play'den <b>Downloader</b> uygulamasını kurun (AFTVnews).</li><li>Downloader'ı açın, adres kutusuna şunu yazın:<br><code>oktayaydogan.github.io/halogen/halogen.apk</code></li><li>İndirme bitince <b>Yükle</b>'ye basın. TV izin isterse Downloader için "bilinmeyen uygulamaları yükle" iznini açın.</li><li>Halogen'i açın; ilk açılışta iki izni adım adım anlatır.</li></ol></section>
+<section><h2>İzinler</h2><ul class="perms"><li><b>Diğer uygulamaların üzerinde göster:</b> Karartma katmanı için. Zorunlu.</li><li><b>Ekranı kilitleme:</b> Uyku zamanlayıcısı bitince TV'yi kapatmak için. İsteğe bağlı.</li><li><b>Yaklaşık konum:</b> Gün batımı saatini bulmak için. İsteğe bağlı, cihazdan çıkmaz.</li></ul></section>
+<section><h2>Kaldırmak isterseniz</h2><p>"Ekranı kilitleme" izni açıkken Android uygulamayı kaldırmaya izin vermez. Önce Halogen › Menü › Ayarlar › <b>TV'yi kapat</b> satırında OK'a basıp izni kaldırın, sonra uygulamayı normal şekilde kaldırın.</p></section>
+<section><h2>Dosya bilgisi</h2><div class="info"><div><span>Sürüm</span><b>1.0.1</b></div><div><span>Boyut</span><b>133 KB</b></div><div><span>Gerekli Android</span><b>8.0 ve üstü</b></div><div><span>Diller</span><b>Türkçe, English</b></div><div><span>Geliştirici</span><b>Oktay Aydoğan</b></div></div><p class="muted sha">SHA-256: <code>27eb9d32d00d8eeb2e082c8ad88162a39630ca92e1f77a0a44aeabf7e2722c54</code></p></section>
+<footer><a href="privacy/">Gizlilik politikası</a> · <a href="../">Oktay Aydoğan</a> · <a href="mailto:aydoganooktay@gmail.com">İletişim</a></footer>
 </div>
-
 <div class="en">
-<p style="margin-top:28px">For Android TV and Google TV. Makes the screen darker than your TV's lowest setting, reduces blue light and adjusts itself to the time of day. When the sleep timer ends it slowly fades the picture and the sound, then turns the TV off. Free, no ads, no account.</p>
-<a class="btn" href="halogen.apk" download>Download APK · version 1.0.0 · 128 KB</a>
-<div class="note">Coming to Google Play soon. Until then you can install it from here. Your TV needs the "install unknown apps" permission.</div>
-
-<h2>How to install on your TV</h2>
-<ol>
-  <li>On the TV, install <b>Downloader</b> (by AFTVnews) from Google Play.</li>
-  <li>Open Downloader and type this address:<br><code>oktayaydogan.github.io/halogen/halogen.apk</code></li>
-  <li>When the download finishes, press <b>Install</b>. If asked, allow Downloader to install unknown apps.</li>
-  <li>Open Halogen; the first run walks you through two permissions.</li>
-</ol>
-
-<h2>Permissions</h2>
-<ul>
-  <li><b>Display over other apps:</b> for the dimming layer. Required.</li>
-  <li><b>Screen lock:</b> to turn the TV off when the sleep timer ends. Optional.</li>
-  <li><b>Approximate location:</b> to find your sunset time. Optional, never leaves the device.</li>
-</ul>
-
-<h2>Uninstalling</h2>
-<p>While the screen lock permission is on, Android won't let you uninstall the app. First go to Halogen › Menu › Settings › <b>Turn TV off</b> and press OK to revoke it, then uninstall as usual.</p>
-
-<h2>Verify the file</h2>
+<header class="top"><img class="icon" src="logo.svg" alt="">
+<div><h1>Halogen</h1><p class="dev">Oktay Aydoğan</p><p class="sub">TV dimmer · Blue light filter · Sleep timer</p><div class="chips"><span class=chip>Free</span><span class=chip>No ads</span><span class=chip>No account</span><span class=chip>Android TV · Google TV</span></div></div></header>
+<div class="cta"><a class="btn" href="halogen.apk" download>Download APK</a><span class="soon">Coming soon to Google Play</span><p class="dlnote">Version 1.0.1 · 133 KB · Android 8 and up</p></div>
+<div class="gallery"><a class="shot" href="img/en-1-main.jpg" target="_blank"><img src="img/en-1-main.jpg" alt="Brightness and blue light filter" loading="lazy"><span>Brightness and blue light filter</span></a>
+<a class="shot" href="img/en-0-sleep.jpg" target="_blank"><img src="img/en-0-sleep.jpg" alt="The sleep timer turns the TV off" loading="lazy"><span>The sleep timer turns the TV off</span></a>
+<a class="shot" href="img/en-2-menu.jpg" target="_blank"><img src="img/en-2-menu.jpg" alt="Menu" loading="lazy"><span>Menu</span></a>
+<a class="shot tall" href="img/en-6-phone-page.jpg" target="_blank"><img src="img/en-6-phone-page.jpg" alt="Control it from your phone" loading="lazy"><span>Control it from your phone</span></a>
+<a class="shot" href="img/en-3-settings.jpg" target="_blank"><img src="img/en-3-settings.jpg" alt="Day, evening and night settings" loading="lazy"><span>Day, evening and night settings</span></a>
+<a class="shot" href="img/en-4-phone.jpg" target="_blank"><img src="img/en-4-phone.jpg" alt="Pair with a QR code" loading="lazy"><span>Pair with a QR code</span></a>
+<a class="shot" href="img/en-5-setup.jpg" target="_blank"><img src="img/en-5-setup.jpg" alt="Step-by-step setup" loading="lazy"><span>Step-by-step setup</span></a></div>
+<p class="hint">Tap to enlarge</p>
+<section><h2>About this app</h2><p class="lead">TV too bright at night? Halogen dims the screen, filters blue light and adjusts itself on a schedule. When the sleep timer ends it slowly fades the picture and the sound, then turns the TV off.</p><ul class="feats"><li><b>Brightness</b><span>Go darker than your TV's lowest setting.</span></li><li><b>Blue light filter</b><span>Pick a colour temperature from 1000 K to 5000 K and set the strength.</span></li><li><b>Automatic schedule</b><span>Separate day, evening and night settings. Evening follows sunset, earlier or later if you like.</span></li><li><b>Smooth transitions</b><span>Each part fades in over 1 minute to 3 hours, too slow to notice.</span></li><li><b>Weekends</b><span>A separate start time for Friday and Saturday nights.</span></li><li><b>Sleep timer</b><span>In 15–90 minutes the picture dims, the volume goes down, then the TV turns off. Press any key in the last minute to cancel. It can also start by itself every night.</span></li><li><b>Control from your phone</b><span>Scan the QR code on the TV and the settings open on your phone. No app to install.</span></li><li><b>Easy with a remote</b><span>The screen shows what each key does. Turkish and English.</span></li></ul><p class="muted">It doesn't change your TV's backlight; it draws a translucent layer over the picture.</p></section>
+<section><h2>Data safety</h2><div class="safe"><div><b>No data collected</b><span>No account, ads or analytics.</span></div><div><b>No data shared</b><span>The app doesn't connect to the internet.</span></div><div><b>Location stays on the device</b><span>Only for sunset time, optional.</span></div></div></section>
+<section><h2>How to install on your TV</h2><ol class="steps"><li>On the TV, install <b>Downloader</b> (by AFTVnews) from Google Play.</li><li>Open Downloader and type this address:<br><code>oktayaydogan.github.io/halogen/halogen.apk</code></li><li>When the download finishes, press <b>Install</b>. If asked, allow Downloader to install unknown apps.</li><li>Open Halogen; the first run walks you through two permissions.</li></ol></section>
+<section><h2>Permissions</h2><ul class="perms"><li><b>Display over other apps:</b> For the dimming layer. Required.</li><li><b>Screen lock:</b> To turn the TV off when the sleep timer ends. Optional.</li><li><b>Approximate location:</b> To find your sunset time. Optional, never leaves the device.</li></ul></section>
+<section><h2>Uninstalling</h2><p>While the screen lock permission is on, Android won't let you uninstall the app. First go to Halogen › Menu › Settings › <b>Turn TV off</b> and press OK to revoke it, then uninstall as usual.</p></section>
+<section><h2>File details</h2><div class="info"><div><span>Version</span><b>1.0.1</b></div><div><span>Size</span><b>133 KB</b></div><div><span>Requires Android</span><b>8.0 and up</b></div><div><span>Languages</span><b>Türkçe, English</b></div><div><span>Developer</span><b>Oktay Aydoğan</b></div></div><p class="muted sha">SHA-256: <code>27eb9d32d00d8eeb2e082c8ad88162a39630ca92e1f77a0a44aeabf7e2722c54</code></p></section>
+<footer><a href="privacy/">Privacy policy</a> · <a href="../">Oktay Aydoğan</a> · <a href="mailto:aydoganooktay@gmail.com">Contact</a></footer>
 </div>
-<p class="muted">SHA-256: <code>db16f360a2305c70376fb0b3084a0c2cb9e1044b6f69b064fba8b9a3bdf189cc</code></p>
-
-<p class="muted" style="margin-top:40px"><a href="privacy/"><span class="tr">Gizlilik politikası</span><span class="en">Privacy policy</span></a> · <a href="../">Oktay Aydoğan</a> · <a href="mailto:aydoganooktay@gmail.com"><span class="tr">İletişim</span><span class="en">Contact</span></a></p>
 </main></body></html>
