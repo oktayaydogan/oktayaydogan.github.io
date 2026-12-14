@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-title-tr="Halogen – TV karartma, mavi ışık filtresi ve uyku zamanlayıcısı" data-title-en="Halogen – TV dimmer, blue light filter and sleep timer">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Halogen – TV karartma, mavi ışık filtresi ve uyku zamanlayıcısı</title>
-<meta name="description" content="Android TV ve Google TV için ücretsiz, reklamsız ekran karartma, mavi ışık filtresi ve uyku zamanlayıcısı.">
+<title>Halogen</title>
+<meta name="description" content="Free, ad-free screen dimmer, blue light filter and sleep timer for Android TV and Google TV.">
+<script src="../lang.js"></script>
+<link rel="stylesheet" href="../lang.css">
 <style>
   :root{color-scheme:dark}
-  body{margin:0;background:#16181c;color:#e8e8e8;font:17px/1.6 -apple-system,system-ui,sans-serif}
+  body{margin:0;background:#16181c;color:#e8e8e8;font:17px/1.6 -apple-system,system-ui,sans-serif;position:relative}
   main{max-width:720px;margin:auto;padding:40px 20px 72px}
   .head{display:flex;align-items:center;gap:18px}.head img{width:72px;height:72px;border-radius:16px;background:linear-gradient(180deg,#23262d,#15171b)}
   h1{font-size:34px;margin:0}.sub{color:#8a8f98;margin:2px 0 0}
@@ -20,11 +22,15 @@
   .muted{color:#8a8f98;font-size:14px}
 </style>
 </head>
-<body><main>
-<div class="head"><img src="logo.svg" alt=""><div><h1>Halogen</h1><p class="sub">TV karartma · Mavi ışık filtresi · Uyku zamanlayıcısı</p></div></div>
+<body>
+<nav class="lang-switch"><a href="?lang=tr" data-l="tr">TR</a><a href="?lang=en" data-l="en">EN</a></nav>
+<main>
+<div class="head"><img src="logo.svg" alt=""><div><h1>Halogen</h1>
+  <p class="sub tr">TV karartma · Mavi ışık filtresi · Uyku zamanlayıcısı</p>
+  <p class="sub en">TV dimmer · Blue light filter · Sleep timer</p></div></div>
 
+<div class="tr">
 <p style="margin-top:28px">Android TV ve Google TV için. Ekranı TV'nin en düşük ayarından da karanlık yapar, mavi ışığı azaltır, saatinize göre kendisi ayarlar. Uyku zamanlayıcısı bitince görüntüyü ve sesi yavaşça kısar, sonra TV'yi kapatır. Ücretsiz, reklamsız, hesap istemez.</p>
-
 <a class="btn" href="halogen.apk" download>APK'yı indir · sürüm 1.0.0 · 128 KB</a>
 <div class="note">Uygulama yakında Google Play'de olacak. Şimdilik buradan kurabilirsiniz. Kurmak için TV'de "bilinmeyen uygulamalar" izni gerekir.</div>
 
@@ -47,7 +53,34 @@
 <p>"Ekranı kilitleme" izni açıkken Android uygulamayı kaldırmaya izin vermez. Önce Halogen › Menü › Ayarlar › <b>TV'yi kapat</b> satırında OK'a basıp izni kaldırın, sonra uygulamayı normal şekilde kaldırın.</p>
 
 <h2>Dosya doğrulama</h2>
+</div>
+
+<div class="en">
+<p style="margin-top:28px">For Android TV and Google TV. Makes the screen darker than your TV's lowest setting, reduces blue light and adjusts itself to the time of day. When the sleep timer ends it slowly fades the picture and the sound, then turns the TV off. Free, no ads, no account.</p>
+<a class="btn" href="halogen.apk" download>Download APK · version 1.0.0 · 128 KB</a>
+<div class="note">Coming to Google Play soon. Until then you can install it from here. Your TV needs the "install unknown apps" permission.</div>
+
+<h2>How to install on your TV</h2>
+<ol>
+  <li>On the TV, install <b>Downloader</b> (by AFTVnews) from Google Play.</li>
+  <li>Open Downloader and type this address:<br><code>oktayaydogan.github.io/halogen/halogen.apk</code></li>
+  <li>When the download finishes, press <b>Install</b>. If asked, allow Downloader to install unknown apps.</li>
+  <li>Open Halogen; the first run walks you through two permissions.</li>
+</ol>
+
+<h2>Permissions</h2>
+<ul>
+  <li><b>Display over other apps:</b> for the dimming layer. Required.</li>
+  <li><b>Screen lock:</b> to turn the TV off when the sleep timer ends. Optional.</li>
+  <li><b>Approximate location:</b> to find your sunset time. Optional, never leaves the device.</li>
+</ul>
+
+<h2>Uninstalling</h2>
+<p>While the screen lock permission is on, Android won't let you uninstall the app. First go to Halogen › Menu › Settings › <b>Turn TV off</b> and press OK to revoke it, then uninstall as usual.</p>
+
+<h2>Verify the file</h2>
+</div>
 <p class="muted">SHA-256: <code>db16f360a2305c70376fb0b3084a0c2cb9e1044b6f69b064fba8b9a3bdf189cc</code></p>
 
-<p class="muted" style="margin-top:40px"><a href="privacy/">Gizlilik politikası</a> · <a href="../">Oktay Aydoğan</a> · <a href="mailto:aydoganooktay@gmail.com">İletişim</a></p>
+<p class="muted" style="margin-top:40px"><a href="privacy/"><span class="tr">Gizlilik politikası</span><span class="en">Privacy policy</span></a> · <a href="../">Oktay Aydoğan</a> · <a href="mailto:aydoganooktay@gmail.com"><span class="tr">İletişim</span><span class="en">Contact</span></a></p>
 </main></body></html>

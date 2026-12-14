@@ -1,0 +1,4 @@
+html[data-lang=tr] .en, html[data-lang=en] .tr { display: none !important; }
+.lang-switch { position: absolute; top: 18px; right: 20px; font-size: 14px; }
+.lang-switch a { color: #8a8f98; text-decoration: none; padding: 4px 8px; border-radius: 6px; }
+.lang-switch a.on { color: #16181c; background: #f2b233; font-weight: 700; }
