@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr" data-title-tr="Vidlatch – Sayfadaki videoyu sesiyle tek dosyada kaydedin" data-title-en="Vidlatch – Save the video a page is playing, with its audio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vidlatch</title>
+<meta name="description" content="Browser extension that finds the video a page is playing (MP4, HLS, DASH) and saves it with its audio as one file. Runs in the background and resumes after breaks.">
+<meta property="og:title" content="Vidlatch"><meta property="og:image" content="https://oktayaydogan.github.io/vidlatch/img/en-1.jpg">
+<script src="../lang.js"></script>
+<link rel="stylesheet" href="../lang.css">
+<style>
+:root{color-scheme:dark;--a:#f2b233;--bg:#16181c;--card:#1f2228;--line:#2e323a;--mut:#8a8f98}
+body{margin:0;background:var(--bg);color:#e8e8e8;font:16px/1.6 -apple-system,system-ui,sans-serif;position:relative}
+main{max-width:1000px;margin:auto;padding:48px 24px 80px}
+.top{display:flex;gap:24px;align-items:center}
+.icon{width:120px;height:120px;border-radius:26px;box-shadow:0 8px 30px #0008;flex:none}
+h1{font-size:40px;margin:0;line-height:1.1}.dev{margin:4px 0 0;color:var(--a);font-weight:600}.sub{margin:2px 0 10px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:#cfd2d8}
+.cta{margin:28px 0 8px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn{background:var(--a);color:#16181c;font-weight:700;padding:13px 30px;border-radius:999px;text-decoration:none}
+.soon{color:var(--mut);font-size:14px;border:1px dashed var(--line);border-radius:999px;padding:8px 16px}
+.dlnote{flex-basis:100%;margin:0;color:var(--mut);font-size:13px}
+.gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 0 10px;margin:0 -24px;padding-left:24px;padding-right:24px}
+.shot{flex:none;scroll-snap-align:start;text-decoration:none;color:var(--mut);font-size:13px}
+.shot img{display:block;height:300px;width:auto;border-radius:12px;border:1px solid var(--line);background:#000}
+.shot span{display:block;margin-top:6px}
+.hint{color:#5c616b;font-size:12px;margin:0}
+section{margin-top:40px}h2{font-size:22px;margin:0 0 12px}
+.lead{font-size:18px;color:#d9dce1}
+.feats{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.feats li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.feats b{display:block;color:var(--a);margin-bottom:2px}.feats span{color:#cfcfcf;font-size:15px}
+.safe{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.safe b{display:block}.safe span{color:var(--mut);font-size:14px}
+.steps li,.perms li{margin:6px 0;color:#cfcfcf}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.info div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.info span{display:block;color:var(--mut);font-size:13px}
+code{background:#0f1013;border:1px solid #2a2e35;border-radius:6px;padding:2px 6px;font-size:13px;word-break:break-all}
+.muted{color:var(--mut);font-size:14px}a{color:var(--a)}
+footer{margin-top:56px;color:var(--mut);font-size:14px}
+@media(max-width:600px){.icon{width:84px;height:84px;border-radius:20px}h1{font-size:32px}.shot img{height:190px}}
+
+.lb{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;z-index:50;flex-direction:column}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:80vh;border-radius:12px;box-shadow:0 20px 60px #000;user-select:none;-webkit-user-drag:none}
+.lb .cap{margin-top:14px;color:#d9dce1;font-size:15px;text-align:center}
+.lb .cnt{color:#8a8f98;font-size:13px;margin-left:8px}
+.lb button{position:absolute;background:#1f2228cc;border:1px solid #2e323a;color:#eee;width:52px;height:52px;border-radius:50%;font-size:26px;cursor:pointer;display:grid;place-items:center}
+.lb button:hover{background:#f2b233;color:#16181c}
+.lb .x{top:18px;right:18px;font-size:22px}.lb .pv{left:18px;top:50%;transform:translateY(-50%)}.lb .nx{right:18px;top:50%;transform:translateY(-50%)}
+.lb .dots{display:flex;gap:8px;margin-top:12px}.lb .dots i{width:8px;height:8px;border-radius:50%;background:#444}.lb .dots i.on{background:#f2b233}
+.shot{cursor:zoom-in}.shot img{transition:transform .15s}.shot:hover img{transform:translateY(-3px)}
+@media(max-width:600px){.lb button.pv,.lb button.nx{display:none}}
+</style>
+</head>
+<body>
+<nav class="lang-switch"><a href="?lang=tr" data-l="tr">TR</a><a href="?lang=en" data-l="en">EN</a></nav>
+<main>
+<div class="tr">
+<header class="top"><img class="icon" src="logo.png" alt="">
+<div><h1>Vidlatch</h1><p class="dev">Oktay Aydoğan</p><p class="sub">Video indirici · MP4, HLS, DASH</p><div class="chips"><span class=chip>Ücretsiz</span><span class=chip>Reklamsız</span><span class=chip>Hesap yok</span><span class=chip>Chrome · Brave · Edge</span></div></div></header>
+<div class="cta"><span class="soon">Chrome Web Store'da yakında</span></div>
+<div class="gallery"><a class="shot" href="img/tr-1.jpg"><img src="img/tr-1.jpg" alt="Sayfada oynayan videoyu bulur" loading="lazy"><span>Sayfada oynayan videoyu bulur</span></a>
+<a class="shot" href="img/tr-2.jpg"><img src="img/tr-2.jpg" alt="Arka planda, açık ilerleme" loading="lazy"><span>Arka planda, açık ilerleme</span></a>
+<a class="shot" href="img/tr-3.jpg"><img src="img/tr-3.jpg" alt="Görüntü ve ses tek dosyada" loading="lazy"><span>Görüntü ve ses tek dosyada</span></a>
+<a class="shot" href="img/tr-4.jpg"><img src="img/tr-4.jpg" alt="Başlatın, bilgisayardan kalkın" loading="lazy"><span>Başlatın, bilgisayardan kalkın</span></a>
+<a class="shot" href="img/tr-5.jpg"><img src="img/tr-5.jpg" alt="İstediğinizde durur, devam eder" loading="lazy"><span>İstediğinizde durur, devam eder</span></a></div>
+<p class="hint">Büyütmek için tıklayın</p>
+<section><h2>Bu eklenti hakkında</h2><p class="lead">Videoyu oynatın, Vidlatch onu bulur. Kaliteyi ve sesi seçin, İndir'e basın. Görüntü ve ses ayrı gelse de tek dosya olarak kaydedilir. İndirme arka planda sürer, kesilirse kaldığı yerden devam eder.</p><ul class="feats"><li><b>Videoyu bulur</b><span>Sayfanın oynattığı MP4, HLS ve DASH videoları listelenir. Kalite, ses ve tahmini boyut baştan görünür.</span></li><li><b>Sesiyle tek dosya</b><span>Ayrı gelen görüntü ve ses bilgisayarınızda birleştirilir. Hiçbir şey yüklenmez.</span></li><li><b>Sitenin yöntemiyle indirir</b><span>Video, oynatan sayfanın kendi oturumuyla istenir; başka yerden açılınca reddedilen videolar da iner.</span></li><li><b>Kaldığı yerden devam</b><span>Bağlantı koparsa ya da site yavaşlatırsa bekler, sonra inen kısmı yeniden indirmeden sürer.</span></li><li><b>Arka planda</b><span>Pencereyi kapatın, indirme sürer. Hız, kalan süre ve durum bir bakışta.</span></li><li><b>Siz yokken</b><span>Sabit klasör, kaydetme sorusu yok, inerken bilgisayar uyumaz, bitince bildirim gelir.</span></li><li><b>Sıra ve öncelik</b><span>Videoları sıraya koyun, istediğinizi öne alın; durdurun, devam ettirin, iptal edin.</span></li><li><b>Hız ayarı</b><span>Dikkatli, Normal ya da Hızlı. Hızlı indirmeyi engelleyen sitelerde yavaşlar.</span></li></ul><p class="muted">YouTube desteklenmez. Korumalı (DRM) videolar indirilmez. Yalnızca size ait ya da kaydetme izniniz olan videoları indirin.</p></section>
+<section><h2>Veri güvenliği</h2><div class="safe"><div><b>Veri toplanmaz</b><span>Hesap, reklam, analiz aracı yok.</span></div><div><b>Veri paylaşılmaz</b><span>Eklenti yalnızca videoyu sunan siteye bağlanır.</span></div><div><b>Her şey cihazda</b><span>İndirme listesi, ayarlar ve yarım kalan parçalar.</span></div></div></section>
+<section><h2>İzinler</h2><ul class="perms"><li><b>Tüm sitelere erişim:</b> Videolar her sitede olabilir. Yalnızca medya isteklerini fark etmek ve seçtiğiniz videoyu indirmek için.</li><li><b>İndirmeler:</b> Dosyayı İndirilenler klasörüne kaydetmek için.</li><li><b>Güç ve bildirimler:</b> İnerken uykuyu engellemek ve bitince haber vermek için. İkisi de ayarlardan kapatılabilir.</li></ul><p class="muted">Tüm izinlerin listesi <a href="privacy/">gizlilik politikasında</a>.</p></section>
+<section><h2>Bilgi</h2><div class="info"><div><span>Tarayıcılar</span><b>Chrome, Brave, Edge</b></div><div><span>Biçimler</span><b>MP4, HLS, DASH</b></div><div><span>Diller</span><b>Türkçe, English</b></div><div><span>Geliştirici</span><b>Oktay Aydoğan</b></div></div></section>
+<footer><a href="privacy/">Gizlilik politikası</a> · <a href="../">Oktay Aydoğan</a> · <a href="mailto:aydoganooktay@gmail.com">İletişim</a></footer>
+</div>
+<div class="en">
+<header class="top"><img class="icon" src="logo.png" alt="">
+<div><h1>Vidlatch</h1><p class="dev">Oktay Aydoğan</p><p class="sub">Video downloader · MP4, HLS, DASH</p><div class="chips"><span class=chip>Free</span><span class=chip>No ads</span><span class=chip>No account</span><span class=chip>Chrome · Brave · Edge</span></div></div></header>
+<div class="cta"><span class="soon">Coming soon to the Chrome Web Store</span></div>
+<div class="gallery"><a class="shot" href="img/en-1.jpg"><img src="img/en-1.jpg" alt="Finds the video the page is playing" loading="lazy"><span>Finds the video the page is playing</span></a>
+<a class="shot" href="img/en-2.jpg"><img src="img/en-2.jpg" alt="Clear progress, in the background" loading="lazy"><span>Clear progress, in the background</span></a>
+<a class="shot" href="img/en-3.jpg"><img src="img/en-3.jpg" alt="One file, video and audio together" loading="lazy"><span>One file, video and audio together</span></a>
+<a class="shot" href="img/en-4.jpg"><img src="img/en-4.jpg" alt="Start it and walk away" loading="lazy"><span>Start it and walk away</span></a>
+<a class="shot" href="img/en-5.jpg"><img src="img/en-5.jpg" alt="Stops and resumes when you want" loading="lazy"><span>Stops and resumes when you want</span></a></div>
+<p class="hint">Click to enlarge</p>
+<section><h2>About this extension</h2><p class="lead">Play the video and Vidlatch finds it. Pick the quality and audio, press Download. Even when video and audio arrive separately, you get one file. Downloads run in the background and resume after breaks.</p><ul class="feats"><li><b>Finds the video</b><span>Lists the MP4, HLS and DASH videos the page is playing, with quality, audio and estimated size up front.</span></li><li><b>One file with audio</b><span>Separate video and audio are merged on your computer. Nothing is uploaded.</span></li><li><b>Downloads the way the site does</b><span>The video is requested with the session of the page that plays it, so videos that refuse other requests still download.</span></li><li><b>Resumes</b><span>If the connection drops or the site slows down, it waits and continues without downloading the same parts again.</span></li><li><b>In the background</b><span>Close the window, the download keeps going. Speed, time left and status at a glance.</span></li><li><b>While you're away</b><span>Fixed folder, no save dialog, no sleep while downloading, a notification when it's done.</span></li><li><b>Queue and priority</b><span>Queue videos and move any to the front; pause, resume or cancel.</span></li><li><b>Speed setting</b><span>Careful, Normal or Fast. Slows down on sites that block fast downloads.</span></li></ul><p class="muted">YouTube is not supported. Protected (DRM) videos are not downloaded. Only download videos you own or have permission to save.</p></section>
+<section><h2>Data safety</h2><div class="safe"><div><b>No data collected</b><span>No account, ads or analytics.</span></div><div><b>No data shared</b><span>The extension only connects to the site serving the video.</span></div><div><b>Everything stays on the device</b><span>Download list, settings and unfinished parts.</span></div></div></section>
+<section><h2>Permissions</h2><ul class="perms"><li><b>Access to all sites:</b> Videos can be on any site. Used only to notice media requests and to download the video you choose.</li><li><b>Downloads:</b> To save the file to your Downloads folder.</li><li><b>Power and notifications:</b> To prevent sleep while downloading and to tell you when it's done. Both can be turned off in settings.</li></ul><p class="muted">The full list of permissions is in the <a href="privacy/">privacy policy</a>.</p></section>
+<section><h2>Details</h2><div class="info"><div><span>Browsers</span><b>Chrome, Brave, Edge</b></div><div><span>Formats</span><b>MP4, HLS, DASH</b></div><div><span>Languages</span><b>Türkçe, English</b></div><div><span>Developer</span><b>Oktay Aydoğan</b></div></div></section>
+<footer><a href="privacy/">Privacy policy</a> · <a href="../">Oktay Aydoğan</a> · <a href="mailto:aydoganooktay@gmail.com">Contact</a></footer>
+</div>
+</main>
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+<button class="x" aria-label="Kapat / Close">✕</button><button class="pv" aria-label="Önceki / Previous">‹</button><button class="nx" aria-label="Sonraki / Next">›</button>
+<img alt=""><div class="cap"><span class="t"></span><span class="cnt"></span></div><div class="dots"></div></div>
+<script>
+(function(){
+var lb=document.getElementById('lb'),im=lb.querySelector('img'),t=lb.querySelector('.t'),cn=lb.querySelector('.cnt'),dots=lb.querySelector('.dots'),list=[],i=0,sx=null;
+function cur(){var l=document.documentElement.getAttribute('data-lang')||'tr';return Array.prototype.slice.call(document.querySelectorAll('.'+l+' .gallery .shot'));}
+function show(n){i=(n+list.length)%list.length;var a=list[i];im.src=a.getAttribute('href');im.alt=a.querySelector('span').textContent;t.textContent=im.alt;cn.textContent=(i+1)+' / '+list.length;
+ dots.innerHTML=list.map(function(_,k){return '<i'+(k==i?' class=on':'')+'></i>'}).join('');}
+function open(a){list=cur();lb.classList.add('on');document.body.style.overflow='hidden';show(list.indexOf(a));}
+function close(){lb.classList.remove('on');document.body.style.overflow='';}
+document.querySelectorAll('.gallery .shot').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(a)})});
+lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=function(e){e.stopPropagation();show(i-1)};lb.querySelector('.nx').onclick=function(e){e.stopPropagation();show(i+1)};
+lb.addEventListener('click',function(e){if(e.target===lb)close()});
+im.addEventListener('click',function(e){e.stopPropagation();show(i+1)});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key=='Escape')close();if(e.key=='ArrowRight')show(i+1);if(e.key=='ArrowLeft')show(i-1)});
+lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){if(sx==null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)show(i+(d<0?1:-1));sx=null});
+})();
+</script>
+</body></html>
