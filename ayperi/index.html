@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr" data-title-tr="Ayperi – Ay Takvimi &amp; Güzellik" data-title-en="Ayperi – Moon Beauty Calendar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayperi</title>
+<meta name="description" content="Ayperi: ay takvimine göre saç kesimi, boya, cilt bakımı günleri ve retro hatırlatmaları. iPhone için App Store'da.">
+<meta property="og:title" content="Ayperi"><meta property="og:image" content="https://oktayaydogan.github.io/ayperi/img/1.jpg">
+<script src="../lang.js"></script>
+<link rel="stylesheet" href="../lang.css">
+<style>
+:root{color-scheme:dark;--a:#f2b233;--bg:#16181c;--card:#1f2228;--line:#2e323a;--mut:#8a8f98}
+body{margin:0;background:var(--bg);color:#e8e8e8;font:16px/1.6 -apple-system,system-ui,sans-serif;position:relative}
+main{max-width:1000px;margin:auto;padding:48px 24px 80px}
+.top{display:flex;gap:24px;align-items:center}
+.icon{width:120px;height:120px;border-radius:26px;box-shadow:0 8px 30px #0008;flex:none}
+h1{font-size:40px;margin:0;line-height:1.1}.dev{margin:4px 0 0;color:var(--a);font-weight:600}.sub{margin:2px 0 10px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:#cfd2d8}
+.cta{margin:28px 0 8px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn{background:var(--a);color:#16181c;font-weight:700;padding:13px 30px;border-radius:999px;text-decoration:none}
+.soon{color:var(--mut);font-size:14px;border:1px dashed var(--line);border-radius:999px;padding:8px 16px}
+.dlnote{flex-basis:100%;margin:0;color:var(--mut);font-size:13px}
+.gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 0 10px;margin:0 -24px;padding-left:24px;padding-right:24px}
+.shot{flex:none;scroll-snap-align:start;text-decoration:none;color:var(--mut);font-size:13px}
+.shot img{display:block;height:420px;width:auto;border-radius:12px;border:1px solid var(--line);background:#000}
+.shot span{display:block;margin-top:6px}
+.hint{color:#5c616b;font-size:12px;margin:0}
+section{margin-top:40px}h2{font-size:22px;margin:0 0 12px}
+.lead{font-size:18px;color:#d9dce1}
+.feats{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.feats li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.feats b{display:block;color:var(--a);margin-bottom:2px}.feats span{color:#cfcfcf;font-size:15px}
+.safe{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.safe b{display:block}.safe span{color:var(--mut);font-size:14px}
+.steps li,.perms li{margin:6px 0;color:#cfcfcf}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.info div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.info span{display:block;color:var(--mut);font-size:13px}
+code{background:#0f1013;border:1px solid #2a2e35;border-radius:6px;padding:2px 6px;font-size:13px;word-break:break-all}
+.muted{color:var(--mut);font-size:14px}a{color:var(--a)}
+footer{margin-top:56px;color:var(--mut);font-size:14px}
+@media(max-width:600px){.icon{width:84px;height:84px;border-radius:20px}h1{font-size:32px}.shot img{height:190px}}
+
+.lb{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;z-index:50;flex-direction:column}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:80vh;border-radius:12px;box-shadow:0 20px 60px #000;user-select:none;-webkit-user-drag:none}
+.lb .cap{margin-top:14px;color:#d9dce1;font-size:15px;text-align:center}
+.lb .cnt{color:#8a8f98;font-size:13px;margin-left:8px}
+.lb button{position:absolute;background:#1f2228cc;border:1px solid #2e323a;color:#eee;width:52px;height:52px;border-radius:50%;font-size:26px;cursor:pointer;display:grid;place-items:center}
+.lb button:hover{background:#f2b233;color:#16181c}
+.lb .x{top:18px;right:18px;font-size:22px}.lb .pv{left:18px;top:50%;transform:translateY(-50%)}.lb .nx{right:18px;top:50%;transform:translateY(-50%)}
+.lb .dots{display:flex;gap:8px;margin-top:12px}.lb .dots i{width:8px;height:8px;border-radius:50%;background:#444}.lb .dots i.on{background:#f2b233}
+.shot{cursor:zoom-in}.shot img{transition:transform .15s}.shot:hover img{transform:translateY(-3px)}
+@media(max-width:600px){.lb button.pv,.lb button.nx{display:none}}
+</style>
+</head>
+<body>
+<nav class="lang-switch"><a href="?lang=tr" data-l="tr">TR</a><a href="?lang=en" data-l="en">EN</a></nav>
+<main>
+<div class="tr">
+<header class="top"><img class="icon" src="logo.png" alt="">
+<div><h1>Ayperi</h1><p class="dev">Oktay Aydoğan</p><p class="sub">Ay Takvimi & Güzellik</p><div class="chips"><span class=chip>Ücretsiz</span><span class=chip>Hesap yok</span><span class=chip>iPhone</span><span class=chip>Android yakında</span></div></div></header>
+<div class="cta"><a class="btn" href="https://apps.apple.com/tr/app/id6849650497">App Store'dan indir</a><span class="soon">Google Play'de yakında</span></div>
+<div class="gallery"><a class="shot" href="img/1.jpg"><img src="img/1.jpg" alt="Bugün ne için uygun?" loading="lazy"><span>Bugün ne için uygun?</span></a>
+<a class="shot" href="img/2.jpg"><img src="img/2.jpg" alt="Ay takvimi, tek bakışta" loading="lazy"><span>Ay takvimi, tek bakışta</span></a>
+<a class="shot" href="img/3.jpg"><img src="img/3.jpg" alt="Her günün ayrıntısı" loading="lazy"><span>Her günün ayrıntısı</span></a>
+<a class="shot" href="img/4.jpg"><img src="img/4.jpg" alt="Retroları kaçırma" loading="lazy"><span>Retroları kaçırma</span></a></div>
+<p class="hint">Büyütmek için tıklayın</p>
+<section><h2>Bu uygulama hakkında</h2><p class="lead">Ayperi, ay takvimine göre saç kesimi, boya, cilt bakımı ve ev işleri için uygun günleri gösterir. Her gün ayın evresine ve burcuna bakar; "çok uygun", "uygun", "nötr" ya da "uygun değil" der. Venüs, Merkür ve Mars retrolarını da takip eder.</p></section>
+<section><h2>Özellikler</h2><ul class="feats"><li><b>Bugün ne için uygun?</b><span>Saç, bakım, yaşam, ev ve bahçe: her iş için günün durumu ve bir sonraki uygun gün.</span></li><li><b>Takvim</b><span>Geçmiş ve gelecek bütün aylar; seçtiğin işe göre renklenir.</span></li><li><b>Retrolar</b><span>Yaklaşınca, başlayınca, bitince ve gölge kapanınca haber verir.</span></li><li><b>Ay boşlukta</b><span>Yeni işe başlamaman gereken saatleri gösterir.</span></li><li><b>Hatırlatmalar</b><span>Seçtiğin güne ya da birkaç gün öncesine hatırlatma kur.</span></li><li><b>Ana ekran widget'ı</b><span>Ayın evresi ve günün önerisi bir bakışta.</span></li><li><b>Ayperi Pro</b><span>Reklamsız kullanım, otomatik hatırlatmalar, kişisel kesim döngüsü, günlük bakım ritüeli ve renk temaları. Tek seferlik ya da yıllık.</span></li></ul><p class="muted">Öneriler geleneksel ay takvimi ve astroloji yorumlarına dayanır; bilimsel bir iddia, tıbbi ya da sağlık tavsiyesi değildir.</p></section>
+<section><h2>Veri güvenliği</h2><div class="safe"><div><b>Hesap yok</b><span>Hatırlatmaların ve tercihlerin yalnızca telefonunda.</span></div><div><b>Reklam verisi</b><span>Ücretsiz sürümde reklam gösterilir; izin isteği sana sorulur.</span></div><div><b>Pro'da reklam yok</b><span>Pro ile reklamlar tamamen kalkar.</span></div></div></section>
+<section><h2>Bilgi</h2><div class="info"><div><span>Platform</span><b>iPhone (Android yakında)</b></div><div><span>Kategori</span><b>Yaşam Tarzı</b></div><div><span>Dil</span><b>Türkçe</b></div><div><span>Geliştirici</span><b>Oktay Aydoğan</b></div></div></section>
+<footer><a href="https://ayperi.app/gizlilik">Gizlilik politikası</a> · <a href="https://ayperi.app/kosullar">Kullanım koşulları</a> · <a href="https://ayperi.app">ayperi.app</a> · <a href="../">Oktay Aydoğan</a></footer>
+</div>
+<div class="en">
+<header class="top"><img class="icon" src="logo.png" alt="">
+<div><h1>Ayperi</h1><p class="dev">Oktay Aydoğan</p><p class="sub">Moon Beauty Calendar</p><div class="chips"><span class=chip>Free</span><span class=chip>No account</span><span class=chip>iPhone</span><span class=chip>Android soon</span></div></div></header>
+<div class="cta"><a class="btn" href="https://apps.apple.com/us/app/id6849650497">Download on the App Store</a><span class="soon">Coming soon to Google Play</span></div>
+<div class="gallery"><a class="shot" href="img/1.jpg"><img src="img/1.jpg" alt="What is today good for?" loading="lazy"><span>What is today good for?</span></a>
+<a class="shot" href="img/2.jpg"><img src="img/2.jpg" alt="The lunar calendar at a glance" loading="lazy"><span>The lunar calendar at a glance</span></a>
+<a class="shot" href="img/3.jpg"><img src="img/3.jpg" alt="Every day in detail" loading="lazy"><span>Every day in detail</span></a>
+<a class="shot" href="img/4.jpg"><img src="img/4.jpg" alt="Never miss a retrograde" loading="lazy"><span>Never miss a retrograde</span></a></div>
+<p class="hint">Click to enlarge</p>
+<section><h2>About this app</h2><p class="lead">Ayperi shows which days suit a haircut, hair color, skin care and housework by the traditional lunar calendar. For every day it checks the moon's phase and sign and says "very good", "good", "neutral" or "not good". It also tracks Venus, Mercury and Mars retrogrades. The app is in Turkish.</p></section>
+<section><h2>Features</h2><ul class="feats"><li><b>What is today good for?</b><span>Hair, care, life, home and garden: today's verdict and the next good day for each.</span></li><li><b>Calendar</b><span>Past and future months, colored for the activity you pick.</span></li><li><b>Retrogrades</b><span>Notifies you before, at the start, at the end and when the shadow closes.</span></li><li><b>Void-of-course moon</b><span>Shows the hours to avoid starting something new.</span></li><li><b>Reminders</b><span>Set a reminder on a day you choose or a few days before.</span></li><li><b>Home screen widget</b><span>Moon phase and today's tip at a glance.</span></li><li><b>Ayperi Pro</b><span>No ads, automatic reminders, a personal haircut cycle, daily care rituals and color themes. One-time or yearly.</span></li></ul><p class="muted">Suggestions are based on the traditional lunar calendar and astrological interpretation; they are not a scientific claim or medical or health advice.</p></section>
+<section><h2>Data safety</h2><div class="safe"><div><b>No account</b><span>Your reminders and settings stay on your phone.</span></div><div><b>Ad data</b><span>The free version shows ads; you are asked for permission.</span></div><div><b>No ads with Pro</b><span>Pro removes ads completely.</span></div></div></section>
+<section><h2>Details</h2><div class="info"><div><span>Platform</span><b>iPhone (Android soon)</b></div><div><span>Category</span><b>Lifestyle</b></div><div><span>Language</span><b>Turkish</b></div><div><span>Developer</span><b>Oktay Aydoğan</b></div></div></section>
+<footer><a href="https://ayperi.app/en/privacy">Privacy policy</a> · <a href="https://ayperi.app/en/terms">Terms of use</a> · <a href="https://ayperi.app">ayperi.app</a> · <a href="../">Oktay Aydoğan</a></footer>
+</div>
+</main>
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+<button class="x" aria-label="Kapat / Close">✕</button><button class="pv" aria-label="Önceki / Previous">‹</button><button class="nx" aria-label="Sonraki / Next">›</button>
+<img alt=""><div class="cap"><span class="t"></span><span class="cnt"></span></div><div class="dots"></div></div>
+<script>
+(function(){
+var lb=document.getElementById('lb'),im=lb.querySelector('img'),t=lb.querySelector('.t'),cn=lb.querySelector('.cnt'),dots=lb.querySelector('.dots'),list=[],i=0,sx=null;
+function cur(){var l=document.documentElement.getAttribute('data-lang')||'tr';return Array.prototype.slice.call(document.querySelectorAll('.'+l+' .gallery .shot'));}
+function show(n){i=(n+list.length)%list.length;var a=list[i];im.src=a.getAttribute('href');im.alt=a.querySelector('span').textContent;t.textContent=im.alt;cn.textContent=(i+1)+' / '+list.length;
+ dots.innerHTML=list.map(function(_,k){return '<i'+(k==i?' class=on':'')+'></i>'}).join('');}
+function open(a){list=cur();lb.classList.add('on');document.body.style.overflow='hidden';show(list.indexOf(a));}
+function close(){lb.classList.remove('on');document.body.style.overflow='';}
+document.querySelectorAll('.gallery .shot').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(a)})});
+lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=function(e){e.stopPropagation();show(i-1)};lb.querySelector('.nx').onclick=function(e){e.stopPropagation();show(i+1)};
+lb.addEventListener('click',function(e){if(e.target===lb)close()});
+im.addEventListener('click',function(e){e.stopPropagation();show(i+1)});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key=='Escape')close();if(e.key=='ArrowRight')show(i+1);if(e.key=='ArrowLeft')show(i-1)});
+lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){if(sx==null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)show(i+(d<0?1:-1));sx=null});
+})();
+</script>
+</body></html>
