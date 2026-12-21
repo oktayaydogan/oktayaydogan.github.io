@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr" data-title-tr="Niyaz – Kaza namazı hesaplama ve takibi" data-title-en="Niyaz – Qada prayer tracker">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niyaz</title>
+<meta name="description" content="Niyaz: kaza namazı ve kaza orucu borcunu tahmini olarak hesapla, her gün tek dokunuşla takip et. Hesap yok, internetsiz çalışır, bilgilerin telefonunda kalır.">
+<meta property="og:title" content="Niyaz"><meta property="og:image" content="https://oktayaydogan.github.io/niyaz/img/1.jpg">
+<script src="../lang.js"></script>
+<link rel="stylesheet" href="../lang.css">
+<style>
+:root{color-scheme:dark;--a:#f2b233;--bg:#16181c;--card:#1f2228;--line:#2e323a;--mut:#8a8f98}
+body{margin:0;background:var(--bg);color:#e8e8e8;font:16px/1.6 -apple-system,system-ui,sans-serif;position:relative}
+main{max-width:1000px;margin:auto;padding:48px 24px 80px}
+.top{display:flex;gap:24px;align-items:center}
+.icon{width:120px;height:120px;border-radius:26px;box-shadow:0 8px 30px #0008;flex:none}
+h1{font-size:40px;margin:0;line-height:1.1}.dev{margin:4px 0 0;color:var(--a);font-weight:600}.sub{margin:2px 0 10px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:#cfd2d8}
+.cta{margin:28px 0 8px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn{background:var(--a);color:#16181c;font-weight:700;padding:13px 30px;border-radius:999px;text-decoration:none}
+.soon{color:var(--mut);font-size:14px;border:1px dashed var(--line);border-radius:999px;padding:8px 16px}
+.dlnote{flex-basis:100%;margin:0;color:var(--mut);font-size:13px}
+.gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 0 10px;margin:0 -24px;padding-left:24px;padding-right:24px}
+.shot{flex:none;scroll-snap-align:start;text-decoration:none;color:var(--mut);font-size:13px}
+.shot img{display:block;height:420px;width:auto;border-radius:12px;border:1px solid var(--line);background:#000}
+.shot span{display:block;margin-top:6px}
+.hint{color:#5c616b;font-size:12px;margin:0}
+section{margin-top:40px}h2{font-size:22px;margin:0 0 12px}
+.lead{font-size:18px;color:#d9dce1}
+.feats{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.feats li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.feats b{display:block;color:var(--a);margin-bottom:2px}.feats span{color:#cfcfcf;font-size:15px}
+.safe{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.safe b{display:block}.safe span{color:var(--mut);font-size:14px}
+.steps li,.perms li{margin:6px 0;color:#cfcfcf}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.info div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.info span{display:block;color:var(--mut);font-size:13px}
+code{background:#0f1013;border:1px solid #2a2e35;border-radius:6px;padding:2px 6px;font-size:13px;word-break:break-all}
+.muted{color:var(--mut);font-size:14px}a{color:var(--a)}
+footer{margin-top:56px;color:var(--mut);font-size:14px}
+@media(max-width:600px){.icon{width:84px;height:84px;border-radius:20px}h1{font-size:32px}.shot img{height:340px}}
+
+.lb{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;z-index:50;flex-direction:column}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:80vh;border-radius:12px;box-shadow:0 20px 60px #000;user-select:none;-webkit-user-drag:none}
+.lb .cap{margin-top:14px;color:#d9dce1;font-size:15px;text-align:center}
+.lb .cnt{color:#8a8f98;font-size:13px;margin-left:8px}
+.lb button{position:absolute;background:#1f2228cc;border:1px solid #2e323a;color:#eee;width:52px;height:52px;border-radius:50%;font-size:26px;cursor:pointer;display:grid;place-items:center}
+.lb button:hover{background:#f2b233;color:#16181c}
+.lb .x{top:18px;right:18px;font-size:22px}.lb .pv{left:18px;top:50%;transform:translateY(-50%)}.lb .nx{right:18px;top:50%;transform:translateY(-50%)}
+.lb .dots{display:flex;gap:8px;margin-top:12px}.lb .dots i{width:8px;height:8px;border-radius:50%;background:#444}.lb .dots i.on{background:#f2b233}
+.shot{cursor:zoom-in}.shot img{transition:transform .15s}.shot:hover img{transform:translateY(-3px)}
+@media(max-width:600px){.lb button.pv,.lb button.nx{display:none}}
+.faq dt{font-weight:700;margin-top:14px}.faq dd{margin:2px 0 0;color:#cfcfcf}
+.store[hidden],.soon[hidden]{display:none}
+.shot{width:min-content}
+</style>
+</head>
+<body>
+<nav class="lang-switch"><a href="?lang=tr" data-l="tr">TR</a><a href="?lang=en" data-l="en">EN</a></nav>
+<main>
+<div class="tr">
+<header class="top"><img class="icon" src="logo.png" alt="">
+<div><h1>Niyaz</h1><p class="dev">Oktay Aydogan</p><p class="sub">Kaza namazı hesaplama ve takibi</p><div class="chips"><span class=chip>Ücretsiz</span><span class=chip>Hesap yok</span><span class=chip>İnternetsiz çalışır</span><span class=chip>iPhone · Android</span></div></div></header>
+<div class="cta"><a class="btn store" data-store="ios" hidden>App Store'dan indir</a><a class="btn store" data-store="android" hidden>Google Play'den indir</a><span class="soon">App Store ve Google Play'de yakında</span></div>
+<div class="gallery"><a class="shot" href="img/1.jpg"><img src="img/1.jpg" alt="Her gün tek dokunuşla kaza namazı" loading="lazy"><span>Her gün tek dokunuşla kaza namazı</span></a>
+<a class="shot" href="img/2.jpg"><img src="img/2.jpg" alt="Namaz borcunu tahmini hesapla" loading="lazy"><span>Namaz borcunu tahmini hesapla</span></a>
+<a class="shot" href="img/3.jpg"><img src="img/3.jpg" alt="Kendi hızında, adım adım" loading="lazy"><span>Kendi hızında, adım adım</span></a>
+<a class="shot" href="img/4.jpg"><img src="img/4.jpg" alt="Kaza orucunu da takip et" loading="lazy"><span>Kaza orucunu da takip et</span></a>
+<a class="shot" href="img/5.jpg"><img src="img/5.jpg" alt="Nafile oruç günleri tek takvimde" loading="lazy"><span>Nafile oruç günleri tek takvimde</span></a></div>
+<p class="hint">Büyütmek için tıklayın</p>
+<section><h2>Bu uygulama hakkında</h2><p class="lead">Kılamadığın namazları ve tutamadığın oruçları tahmini olarak hesapla, her gün tek dokunuşla azalt. Niyaz yargılamaz, acele ettirmez; kendi hızında ilerlersin.</p><ul class="feats"><li><b>Kaza namazı hesaplama</b><span>Buluğ çağına girdiğin tarihi ve namaza düzenli başladığın tarihi gir. Niyaz formülü kendi sayılarınla gösterir; her sayı düzenlenebilir.</span></li><li><b>Her gün tek dokunuş</b><span>Her vakit için ayrı satır ve büyük "+1 kıldım" düğmesi. Yanlış dokunduysan 5 saniye içinde geri al.</span></li><li><b>Kaza orucu takibi</b><span>Oruç borcunu yıllara göre ya da tek sayı olarak gir, tuttukça azalt.</span></li><li><b>Hedef ve seri</b><span>Günlük hedef, seri ve tahmini bitiş tarihi. Yolun belli yerlerinde küçük kutlamalar.</span></li><li><b>Hatırlatmalar</b><span>Seçtiğin saatlerde sakin bir hatırlatma. Bildirimler telefonunda kurulur.</span></li><li><b>Niyaz Pro</b><span>Reklamsız kullanım, nafile oruç takvimi, ana ekran widget'ı, ayrıntılı istatistik, yedekleme, çoklu profil ve temalar.</span></li></ul><p class="muted">Niyaz bir hatırlatma ve sayma aracıdır; dini hüküm vermez. Sayılar senin girdiğin bilgilere dayanan tahminlerdir. Dini konularda müftülüğe veya Diyanet'in Alo 190 hattına danışın.</p></section>
+<section><h2>Veri güvenliği</h2><div class="safe"><div><b>Bilgilerin telefonunda</b><span>Tarihler, adet günü bilgisi ve kayıtlar telefondan çıkmaz. Hesap ve sunucu yok.</span></div><div><b>Reklam (ücretsiz sürüm)</b><span>Ekranın altında Google reklamı. Kişiselleştirilmiş reklam yalnızca onayınla.</span></div><div><b>Satın almalar</b><span>App Store veya Google Play üzerinden. Doğrulama anonim kimlikle RevenueCat ile yapılır.</span></div></div><p class="muted">Ayrıntılar <a href="privacy/">gizlilik politikasında</a>.</p></section>
+<section id="destek"><h2>Destek</h2><p>Soru, öneri ya da sorun için: <a href="mailto:aydoganooktay@gmail.com">aydoganooktay@gmail.com</a></p><dl class="faq">
+<dt>Pro'yu yeni telefonda nasıl açarım?</dt><dd>Aynı Apple ID ya da Google hesabıyla Ayarlar &gt; Pro &gt; "Satın alımları geri yükle"ye dokun.</dd>
+<dt>Aboneliği nasıl iptal ederim?</dt><dd>iPhone'da Ayarlar &gt; adın &gt; Abonelikler; Android'de Google Play &gt; Profil &gt; Ödemeler ve abonelikler. İptal, dönemin sonunda geçerli olur.</dd>
+<dt>Verilerimi yeni telefona nasıl taşırım?</dt><dd>Eski telefonda Ayarlar &gt; "Yedekle / geri yükle" ile dosya oluştur (Pro), yeni telefonda aynı yerden geri yükle. Verilerin bizde kopyası yoktur.</dd>
+<dt>Verilerimi nasıl silerim?</dt><dd>Ayarlar &gt; "Tüm verileri sil" ya da uygulamayı silmen yeterli.</dd>
+<dt>Reklam onayımı nasıl değiştiririm?</dt><dd>Ayarlar &gt; "Reklam gizlilik seçenekleri". iPhone'da Ayarlar &gt; Gizlilik ve Güvenlik &gt; İzleme bölümünü de kullanabilirsin.</dd>
+</dl></section>
+<section><h2>Bilgi</h2><div class="info"><div><span>Platform</span><b>iPhone, Android</b></div><div><span>Kategori</span><b>Yaşam Tarzı</b></div><div><span>Dil</span><b>Türkçe</b></div><div><span>Geliştirici</span><b>Oktay Aydogan</b></div></div></section>
+<footer><a href="privacy/">Gizlilik politikası</a> · <a href="terms/">Kullanım koşulları</a> · <a href="../">Oktay Aydoğan</a> · <a href="mailto:aydoganooktay@gmail.com">İletişim</a></footer>
+</div>
+<div class="en">
+<header class="top"><img class="icon" src="logo.png" alt="">
+<div><h1>Niyaz</h1><p class="dev">Oktay Aydogan</p><p class="sub">Qada prayer tracker</p><div class="chips"><span class=chip>Free</span><span class=chip>No account</span><span class=chip>Works offline</span><span class=chip>iPhone · Android</span></div></div></header>
+<div class="cta"><a class="btn store" data-store="ios" hidden>Download on the App Store</a><a class="btn store" data-store="android" hidden>Get it on Google Play</a><span class="soon">Coming soon to the App Store and Google Play</span></div>
+<div class="gallery"><a class="shot" href="img/1.jpg"><img src="img/1.jpg" alt="Make up prayers with one tap" loading="lazy"><span>Make up prayers with one tap</span></a>
+<a class="shot" href="img/2.jpg"><img src="img/2.jpg" alt="Estimate what you owe" loading="lazy"><span>Estimate what you owe</span></a>
+<a class="shot" href="img/3.jpg"><img src="img/3.jpg" alt="At your own pace, step by step" loading="lazy"><span>At your own pace, step by step</span></a>
+<a class="shot" href="img/4.jpg"><img src="img/4.jpg" alt="Track missed fasts too" loading="lazy"><span>Track missed fasts too</span></a>
+<a class="shot" href="img/5.jpg"><img src="img/5.jpg" alt="Voluntary fasting days in one calendar" loading="lazy"><span>Voluntary fasting days in one calendar</span></a></div>
+<p class="hint">Click to enlarge</p>
+<section><h2>About this app</h2><p class="lead">Estimate the prayers and fasts you missed, then make them up one tap a day. Calm and non-judgmental; go at your own pace. The app's interface is in Turkish.</p><ul class="feats"><li><b>Estimate what you owe</b><span>Enter the date you reached puberty and the date you started praying regularly. Niyaz shows the formula with your own numbers; every number can be edited.</span></li><li><b>One tap a day</b><span>A row for each prayer with a big "+1" button. Undo within 5 seconds.</span></li><li><b>Missed fasts</b><span>Enter missed fasts by year or as one number and count them down.</span></li><li><b>Goal and streak</b><span>Daily goal, streak and estimated finish date, with gentle milestones.</span></li><li><b>Reminders</b><span>Calm reminders at the times you choose, scheduled on your phone.</span></li><li><b>Niyaz Pro</b><span>No ads, voluntary fasting calendar, home-screen widget, detailed statistics, backup, multiple profiles and themes.</span></li></ul><p class="muted">Niyaz is a reminder and counting tool and does not issue religious rulings. All numbers are estimates based on what you enter. For religious questions, consult a qualified scholar or your local religious authority.</p></section>
+<section><h2>Data safety</h2><div class="safe"><div><b>Your data stays on your phone</b><span>Dates, menstruation days and records never leave the phone. No account, no server.</span></div><div><b>Ads (free version)</b><span>A Google banner at the bottom. Personalized ads only with your consent.</span></div><div><b>Purchases</b><span>Through the App Store or Google Play, verified by RevenueCat with an anonymous ID.</span></div></div><p class="muted">Details in the <a href="privacy/">privacy policy</a>.</p></section>
+<section id="support"><h2>Support</h2><p>Questions, ideas or problems: <a href="mailto:aydoganooktay@gmail.com">aydoganooktay@gmail.com</a></p><dl class="faq">
+<dt>How do I unlock Pro on a new phone?</dt><dd>With the same Apple ID or Google account, tap Ayarlar &gt; Pro &gt; "Satın alımları geri yükle" (Restore purchases).</dd>
+<dt>How do I cancel the subscription?</dt><dd>On iPhone: Settings &gt; your name &gt; Subscriptions. On Android: Google Play &gt; Profile &gt; Payments &amp; subscriptions. It ends at the end of the current period.</dd>
+<dt>How do I move my data to a new phone?</dt><dd>Create a backup file in Ayarlar &gt; "Yedekle / geri yükle" (Pro) and restore it on the new phone. We have no copy of your data.</dd>
+<dt>How do I delete my data?</dt><dd>Ayarlar &gt; "Tüm verileri sil", or delete the app.</dd>
+</dl></section>
+<section><h2>Details</h2><div class="info"><div><span>Platform</span><b>iPhone, Android</b></div><div><span>Category</span><b>Lifestyle</b></div><div><span>Language</span><b>Turkish</b></div><div><span>Developer</span><b>Oktay Aydogan</b></div></div></section>
+<footer><a href="privacy/">Privacy policy</a> · <a href="terms/">Terms of Use</a> · <a href="../">Oktay Aydoğan</a> · <a href="mailto:aydoganooktay@gmail.com">Contact</a></footer>
+</div>
+</main>
+<script>
+// Store links: fill in when the listings are live; empty = button hidden, "yakında" shown.
+(function(){
+var STORE={ios:'',android:''};
+document.querySelectorAll('.store').forEach(function(a){var u=STORE[a.dataset.store];if(u){a.href=u;a.hidden=false;}});
+document.querySelectorAll('.cta').forEach(function(c){var s=c.querySelector('.soon');if(s)s.hidden=!!c.querySelector('.store:not([hidden])');});
+})();
+</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+<button class="x" aria-label="Kapat / Close">✕</button><button class="pv" aria-label="Önceki / Previous">‹</button><button class="nx" aria-label="Sonraki / Next">›</button>
+<img alt=""><div class="cap"><span class="t"></span><span class="cnt"></span></div><div class="dots"></div></div>
+<script>
+(function(){
+var lb=document.getElementById('lb'),im=lb.querySelector('img'),t=lb.querySelector('.t'),cn=lb.querySelector('.cnt'),dots=lb.querySelector('.dots'),list=[],i=0,sx=null;
+function cur(){var l=document.documentElement.getAttribute('data-lang')||'tr';return Array.prototype.slice.call(document.querySelectorAll('.'+l+' .gallery .shot'));}
+function show(n){i=(n+list.length)%list.length;var a=list[i];im.src=a.getAttribute('href');im.alt=a.querySelector('span').textContent;t.textContent=im.alt;cn.textContent=(i+1)+' / '+list.length;
+ dots.innerHTML=list.map(function(_,k){return '<i'+(k==i?' class=on':'')+'></i>'}).join('');}
+function open(a){list=cur();lb.classList.add('on');document.body.style.overflow='hidden';show(list.indexOf(a));}
+function close(){lb.classList.remove('on');document.body.style.overflow='';}
+document.querySelectorAll('.gallery .shot').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(a)})});
+lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=function(e){e.stopPropagation();show(i-1)};lb.querySelector('.nx').onclick=function(e){e.stopPropagation();show(i+1)};
+lb.addEventListener('click',function(e){if(e.target===lb)close()});
+im.addEventListener('click',function(e){e.stopPropagation();show(i+1)});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key=='Escape')close();if(e.key=='ArrowRight')show(i+1);if(e.key=='ArrowLeft')show(i-1)});
+lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){if(sx==null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)show(i+(d<0?1:-1));sx=null});
+})();
+</script>
+</body></html>
