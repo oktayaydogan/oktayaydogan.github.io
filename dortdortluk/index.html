@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr" data-title-tr="Dört Dörtlük – Günlük kelime bulmacası" data-title-en="Dört Dörtlük – Daily Turkish word puzzle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dört Dörtlük</title>
+<meta name="description" content="Dört Dörtlük: her gün yeni bir Türkçe kelime bulmacası. 16 kelime, 4 gizli grup. Hesap yok, internetsiz oynanır.">
+<meta property="og:title" content="Dört Dörtlük"><meta property="og:image" content="https://oktayaydogan.github.io/dortdortluk/img/tr-1.jpg">
+<script src="../lang.js"></script>
+<link rel="stylesheet" href="../lang.css">
+<style>
+:root{color-scheme:dark;--a:#f2b233;--bg:#16181c;--card:#1f2228;--line:#2e323a;--mut:#8a8f98}
+body{margin:0;background:var(--bg);color:#e8e8e8;font:16px/1.6 -apple-system,system-ui,sans-serif;position:relative}
+main{max-width:1000px;margin:auto;padding:48px 24px 80px}
+.top{display:flex;gap:24px;align-items:center}
+.icon{width:120px;height:120px;border-radius:26px;box-shadow:0 8px 30px #0008;flex:none}
+h1{font-size:40px;margin:0;line-height:1.1}.dev{margin:4px 0 0;color:var(--a);font-weight:600}.sub{margin:2px 0 10px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:#cfd2d8}
+.cta{margin:28px 0 8px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn{background:var(--a);color:#16181c;font-weight:700;padding:13px 30px;border-radius:999px;text-decoration:none}
+.soon{color:var(--mut);font-size:14px;border:1px dashed var(--line);border-radius:999px;padding:8px 16px}
+.dlnote{flex-basis:100%;margin:0;color:var(--mut);font-size:13px}
+.gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 0 10px;margin:0 -24px;padding-left:24px;padding-right:24px}
+.shot{flex:none;scroll-snap-align:start;text-decoration:none;color:var(--mut);font-size:13px}
+.shot img{display:block;height:420px;width:auto;border-radius:12px;border:1px solid var(--line);background:#000}
+.shot span{display:block;margin-top:6px}
+.hint{color:#5c616b;font-size:12px;margin:0}
+section{margin-top:40px}h2{font-size:22px;margin:0 0 12px}
+.lead{font-size:18px;color:#d9dce1}
+.feats{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.feats li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.feats b{display:block;color:var(--a);margin-bottom:2px}.feats span{color:#cfcfcf;font-size:15px}
+.safe{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.safe b{display:block}.safe span{color:var(--mut);font-size:14px}
+.steps li,.perms li{margin:6px 0;color:#cfcfcf}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.info div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.info span{display:block;color:var(--mut);font-size:13px}
+code{background:#0f1013;border:1px solid #2a2e35;border-radius:6px;padding:2px 6px;font-size:13px;word-break:break-all}
+.muted{color:var(--mut);font-size:14px}a{color:var(--a)}
+footer{margin-top:56px;color:var(--mut);font-size:14px}
+@media(max-width:600px){.icon{width:84px;height:84px;border-radius:20px}h1{font-size:32px}.shot img{height:340px}}
+
+.lb{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;z-index:50;flex-direction:column}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:80vh;border-radius:12px;box-shadow:0 20px 60px #000;user-select:none;-webkit-user-drag:none}
+.lb .cap{margin-top:14px;color:#d9dce1;font-size:15px;text-align:center}
+.lb .cnt{color:#8a8f98;font-size:13px;margin-left:8px}
+.lb button{position:absolute;background:#1f2228cc;border:1px solid #2e323a;color:#eee;width:52px;height:52px;border-radius:50%;font-size:26px;cursor:pointer;display:grid;place-items:center}
+.lb button:hover{background:#f2b233;color:#16181c}
+.lb .x{top:18px;right:18px;font-size:22px}.lb .pv{left:18px;top:50%;transform:translateY(-50%)}.lb .nx{right:18px;top:50%;transform:translateY(-50%)}
+.lb .dots{display:flex;gap:8px;margin-top:12px}.lb .dots i{width:8px;height:8px;border-radius:50%;background:#444}.lb .dots i.on{background:#f2b233}
+.shot{cursor:zoom-in}.shot img{transition:transform .15s}.shot:hover img{transform:translateY(-3px)}
+@media(max-width:600px){.lb button.pv,.lb button.nx{display:none}}
+.faq dt{font-weight:700;margin-top:14px}.faq dd{margin:2px 0 0;color:#cfcfcf}
+.store[hidden],.soon[hidden]{display:none}
+.shot{width:min-content}
+</style>
+</head>
+<body>
+<nav class="lang-switch"><a href="?lang=tr" data-l="tr">TR</a><a href="?lang=en" data-l="en">EN</a></nav>
+<main>
+<div class="tr">
+<header class="top"><img class="icon" src="logo.png" alt="">
+<div><h1>Dört Dörtlük</h1><p class="dev">Oktay Aydogan</p><p class="sub">Günlük kelime bulmacası</p><div class="chips"><span class=chip>Ücretsiz</span><span class=chip>Hesap yok</span><span class=chip>İnternetsiz oynanır</span><span class=chip>iPhone · Android</span></div></div></header>
+<div class="cta"><a class="btn store" data-store="ios" hidden>App Store'dan indir</a><a class="btn store" data-store="android" hidden>Google Play'den indir</a><span class="soon">App Store ve Google Play'de yakında</span></div>
+<div class="gallery"><a class="shot" href="img/tr-1.jpg"><img src="img/tr-1.jpg" alt="Her gün 16 kelime, 4 gizli grup" loading="lazy"><span>Her gün 16 kelime, 4 gizli grup</span></a>
+<a class="shot" href="img/tr-2.jpg"><img src="img/tr-2.jpg" alt="Grubu bul, bağı kur, yıldızı kap" loading="lazy"><span>Grubu bul, bağı kur, yıldızı kap</span></a>
+<a class="shot" href="img/tr-3.jpg"><img src="img/tr-3.jpg" alt="Deyimler, hece oyunları, gizli iller" loading="lazy"><span>Deyimler, hece oyunları, gizli iller</span></a>
+<a class="shot" href="img/tr-4.jpg"><img src="img/tr-4.jpg" alt="Serini büyüt, “Dört dörtlük!” ol" loading="lazy"><span>Serini büyüt, “Dört dörtlük!” ol</span></a>
+<a class="shot" href="img/tr-5.jpg"><img src="img/tr-5.jpg" alt="Kaçırdığın günler arşivde" loading="lazy"><span>Kaçırdığın günler arşivde</span></a>
+<a class="shot" href="img/tr-6.jpg"><img src="img/tr-6.jpg" alt="Talimle tecrübe kazan, seviye atla" loading="lazy"><span>Talimle tecrübe kazan, seviye atla</span></a></div>
+<p class="hint">Büyütmek için tıklayın</p>
+<section><h2>Bu oyun hakkında</h2><p class="lead">Her gün yeni bir Türkçe kelime bulmacası. Tahtada 16 kelime var; içlerinde dörder kelimelik 4 gizli grup saklı. Dört kelime seç, Bağla'ya dokun.</p><ul class="feats"><li><b>Grubu bul, bağı kur</b><span>Grubu bulunca, dört kelimeyi bağlayan sözcüğü harflerden kur ve yıldızı al. İstersen bu adımı geç.</span></li><li><b>Türkçeye özgü gruplar</b><span>Deyimler, ek ve hece oyunları, içinde il ya da sayı saklı kelimeler, yöresel yemekler, masallar.</span></li><li><b>Seri ve istatistik</b><span>Art arda çözdüğün günler serini büyütür. Hepsi telefonunda tutulur.</span></li><li><b>Arşiv</b><span>Dünkü bulmaca herkese açık. Daha eski günleri reklam izleyerek ya da Pro ile açarsın.</span></li><li><b>Talim</b><span>Günlük bulmacadan ayrı bulmacalarla tecrübe kazan, seviye atla.</span></li><li><b>Dört Dörtlük Pro</b><span>Reklamsız oyun, bütün arşiv, her bulmacada reklamsız 3 ipucu, sınırsız talim ve ek temalar.</span></li></ul></section>
+<section><h2>Veri güvenliği</h2><div class="safe"><div><b>Oyunun telefonunda</b><span>İlerlemen, serin ve ayarların telefondan çıkmaz. Hesap ve sunucu yok.</span></div><div><b>Reklam (ücretsiz sürüm)</b><span>Google reklamları. Bulmaca çözerken kendiliğinden reklam açılmaz. Kişiselleştirilmiş reklam yalnızca onayınla.</span></div><div><b>Satın almalar</b><span>App Store veya Google Play üzerinden. Doğrulama anonim kimlikle RevenueCat ile yapılır.</span></div></div><p class="muted">Ayrıntılar <a href="privacy/">gizlilik politikasında</a>.</p></section>
+<section id="destek"><h2>Destek</h2><p>Soru, öneri ya da bulmacada hata için: <a href="mailto:aydoganooktay@gmail.com">aydoganooktay@gmail.com</a></p><dl class="faq">
+<dt>Pro'yu yeni telefonda nasıl açarım?</dt><dd>Aynı Apple ID ya da Google hesabıyla Ayarlar &gt; Dört Dörtlük Pro &gt; "Satın alımları geri yükle"ye dokun.</dd>
+<dt>Aboneliği nasıl iptal ederim?</dt><dd>iPhone'da Ayarlar &gt; adın &gt; Abonelikler; Android'de Google Play &gt; Profil &gt; Ödemeler ve abonelikler. İptal, dönemin sonunda geçerli olur.</dd>
+<dt>Serim yeni telefona geçer mi?</dt><dd>Hayır. Seri ve istatistikler yalnızca telefonunda tutulur; bizde kopyası yoktur.</dd>
+<dt>Verilerimi nasıl silerim?</dt><dd>Uygulamayı silmen yeterli.</dd>
+<dt>Reklam onayımı nasıl değiştiririm?</dt><dd>Ayarlar &gt; "Reklam onayını değiştir". Onay formu bölgende istenmiyorsa bu satır gri görünür.</dd>
+</dl></section>
+<section><h2>Bilgi</h2><div class="info"><div><span>Platform</span><b>iPhone, Android</b></div><div><span>Kategori</span><b>Oyun, Kelime</b></div><div><span>Dil</span><b>Türkçe</b></div><div><span>Geliştirici</span><b>Oktay Aydogan</b></div></div></section>
+<footer><a href="privacy/">Gizlilik politikası</a> · <a href="terms/">Kullanım koşulları</a> · <a href="../">Oktay Aydoğan</a> · <a href="mailto:aydoganooktay@gmail.com">İletişim</a></footer>
+</div>
+<div class="en">
+<header class="top"><img class="icon" src="logo.png" alt="">
+<div><h1>Dört Dörtlük</h1><p class="dev">Oktay Aydogan</p><p class="sub">Daily word puzzle in Turkish</p><div class="chips"><span class=chip>Free</span><span class=chip>No account</span><span class=chip>Plays offline</span><span class=chip>iPhone · Android</span></div></div></header>
+<div class="cta"><a class="btn store" data-store="ios" hidden>Download on the App Store</a><a class="btn store" data-store="android" hidden>Get it on Google Play</a><span class="soon">Coming soon to the App Store and Google Play</span></div>
+<div class="gallery"><a class="shot" href="img/en-1.jpg"><img src="img/en-1.jpg" alt="16 words, 4 hidden groups, every day" loading="lazy"><span>16 words, 4 hidden groups, every day</span></a>
+<a class="shot" href="img/en-2.jpg"><img src="img/en-2.jpg" alt="Find the group, build the link" loading="lazy"><span>Find the group, build the link</span></a>
+<a class="shot" href="img/en-3.jpg"><img src="img/en-3.jpg" alt="Idioms, wordplay, hidden cities" loading="lazy"><span>Idioms, wordplay, hidden cities</span></a>
+<a class="shot" href="img/en-4.jpg"><img src="img/en-4.jpg" alt="Keep your streak going" loading="lazy"><span>Keep your streak going</span></a>
+<a class="shot" href="img/en-5.jpg"><img src="img/en-5.jpg" alt="Missed a day? Play the archive" loading="lazy"><span>Missed a day? Play the archive</span></a>
+<a class="shot" href="img/en-6.jpg"><img src="img/en-6.jpg" alt="Practice mode: earn XP, level up" loading="lazy"><span>Practice mode: earn XP, level up</span></a></div>
+<p class="hint">Click to enlarge</p>
+<section><h2>About this game</h2><p class="lead">A new Turkish word puzzle every day. The board shows 16 words hiding 4 groups of four. Pick four words and tap Bağla (Link). The puzzles and the interface are in Turkish.</p><ul class="feats"><li><b>Find the group, build the link</b><span>After finding a group, build the word that links the four from letter tiles and earn a star. You can skip this step.</span></li><li><b>Made for Turkish</b><span>Idioms, suffix and syllable play, words hiding a city or a number, regional dishes, folk tales.</span></li><li><b>Streaks and statistics</b><span>Days solved in a row grow your streak. Everything stays on your phone.</span></li><li><b>Archive</b><span>Yesterday's puzzle is open to everyone. Open older days by watching an ad or with Pro.</span></li><li><b>Practice (Talim)</b><span>Separate puzzles to earn XP and level up.</span></li><li><b>Dört Dörtlük Pro</b><span>No ads, the full archive, 3 hints per puzzle without ads, unlimited practice and extra themes.</span></li></ul></section>
+<section><h2>Data safety</h2><div class="safe"><div><b>Your game stays on your phone</b><span>Progress, streak and settings never leave the phone. No account, no server.</span></div><div><b>Ads (free version)</b><span>Google ads. No ad opens by itself while you solve a puzzle. Personalized ads only with your consent.</span></div><div><b>Purchases</b><span>Through the App Store or Google Play, verified by RevenueCat with an anonymous ID.</span></div></div><p class="muted">Details in the <a href="privacy/">privacy policy</a>.</p></section>
+<section id="support"><h2>Support</h2><p>Questions, ideas or a mistake in a puzzle: <a href="mailto:aydoganooktay@gmail.com">aydoganooktay@gmail.com</a></p><dl class="faq">
+<dt>How do I unlock Pro on a new phone?</dt><dd>With the same Apple ID or Google account, tap Ayarlar &gt; Dört Dörtlük Pro &gt; "Satın alımları geri yükle" (Restore purchases).</dd>
+<dt>How do I cancel the subscription?</dt><dd>On iPhone: Settings &gt; your name &gt; Subscriptions. On Android: Google Play &gt; Profile &gt; Payments &amp; subscriptions. It ends at the end of the current period.</dd>
+<dt>Does my streak move to a new phone?</dt><dd>No. Streaks and statistics are kept only on your phone; we have no copy.</dd>
+<dt>How do I delete my data?</dt><dd>Delete the app.</dd>
+</dl></section>
+<section><h2>Details</h2><div class="info"><div><span>Platform</span><b>iPhone, Android</b></div><div><span>Category</span><b>Games, Word</b></div><div><span>Language</span><b>Turkish</b></div><div><span>Developer</span><b>Oktay Aydogan</b></div></div></section>
+<footer><a href="privacy/">Privacy policy</a> · <a href="terms/">Terms of Use</a> · <a href="../">Oktay Aydoğan</a> · <a href="mailto:aydoganooktay@gmail.com">Contact</a></footer>
+</div>
+</main>
+<script>
+// Store links: fill in when the listings are live; empty = button hidden, "yakında" shown.
+(function(){
+var STORE={ios:'',android:''};
+document.querySelectorAll('.store').forEach(function(a){var u=STORE[a.dataset.store];if(u){a.href=u;a.hidden=false;}});
+document.querySelectorAll('.cta').forEach(function(c){var s=c.querySelector('.soon');if(s)s.hidden=!!c.querySelector('.store:not([hidden])');});
+})();
+</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+<button class="x" aria-label="Kapat / Close">✕</button><button class="pv" aria-label="Önceki / Previous">‹</button><button class="nx" aria-label="Sonraki / Next">›</button>
+<img alt=""><div class="cap"><span class="t"></span><span class="cnt"></span></div><div class="dots"></div></div>
+<script>
+(function(){
+var lb=document.getElementById('lb'),im=lb.querySelector('img'),t=lb.querySelector('.t'),cn=lb.querySelector('.cnt'),dots=lb.querySelector('.dots'),list=[],i=0,sx=null;
+function cur(){var l=document.documentElement.getAttribute('data-lang')||'tr';return Array.prototype.slice.call(document.querySelectorAll('.'+l+' .gallery .shot'));}
+function show(n){i=(n+list.length)%list.length;var a=list[i];im.src=a.getAttribute('href');im.alt=a.querySelector('span').textContent;t.textContent=im.alt;cn.textContent=(i+1)+' / '+list.length;
+ dots.innerHTML=list.map(function(_,k){return '<i'+(k==i?' class=on':'')+'></i>'}).join('');}
+function open(a){list=cur();lb.classList.add('on');document.body.style.overflow='hidden';show(list.indexOf(a));}
+function close(){lb.classList.remove('on');document.body.style.overflow='';}
+document.querySelectorAll('.gallery .shot').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(a)})});
+lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=function(e){e.stopPropagation();show(i-1)};lb.querySelector('.nx').onclick=function(e){e.stopPropagation();show(i+1)};
+lb.addEventListener('click',function(e){if(e.target===lb)close()});
+im.addEventListener('click',function(e){e.stopPropagation();show(i+1)});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key=='Escape')close();if(e.key=='ArrowRight')show(i+1);if(e.key=='ArrowLeft')show(i-1)});
+lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){if(sx==null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)show(i+(d<0?1:-1));sx=null});
+})();
+</script>
+</body></html>
