@@ -1,28 +1,138 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-title-tr="Küp Kule: BİLSEM Hazırlık" data-title-en="Küp Kule – BİLSEM exam practice">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Küp Kule: BİLSEM Hazırlık</title>
 <meta name="description" content="1, 2 ve 3. sınıflar için BİLSEM tablet sınavına hazırlık uygulaması. 16 konu, sesli konu anlatımı, 60 deneme sınavı. Reklam yok, hesap yok.">
 <meta property="og:title" content="Küp Kule: BİLSEM Hazırlık"><meta property="og:image" content="https://oktayaydogan.github.io/kupkule/img/1.jpg">
-<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17224F;font:17px/1.6 ui-rounded,-apple-system,system-ui,sans-serif}main{max-width:760px;margin:auto;padding:32px 20px 64px}h1{font-size:32px;line-height:1.15;margin:0 0 6px}h2{font-size:21px;margin:34px 0 8px}a{color:#1562B0;overflow-wrap:anywhere}.muted{color:#4A5578;font-size:15px}table{width:100%;border-collapse:collapse;font-size:15px}th,td{border:1px solid #D5DBEE;padding:8px 10px;text-align:left;vertical-align:top}th{background:#ECEFFB}.wrap{overflow-x:auto}li{margin:4px 0}
-header{background:#FFCF3F}header>div{max-width:760px;margin:auto;padding:40px 20px;display:flex;gap:20px;align-items:center}header img{width:104px;height:104px;border-radius:24px}header p{margin:0}main{padding-top:24px}.g{display:flex;gap:14px;overflow-x:auto;margin:0 -20px;padding:4px 20px 12px}.g img{height:440px;width:auto;border-radius:18px;flex:none}.b{display:inline-block;background:#17224F;color:#fff;font-weight:700;padding:12px 24px;border-radius:16px;text-decoration:none}.s{display:inline-block;border:2px solid #17224F;font-weight:700;padding:10px 22px;border-radius:16px}dt{font-weight:700;margin-top:14px}dd{margin:0}[hidden]{display:none}@media(max-width:480px){h1{font-size:26px}header img{width:80px;height:80px;border-radius:19px}}</style>
+<script src="../lang.js"></script>
+<link rel="stylesheet" href="../lang.css">
+<style>
+:root{color-scheme:light;--a:#1562b0;--bg:#fff;--card:#f3f5fd;--line:#d5dbee;--mut:#56607f}
+body{margin:0;background:var(--bg);color:#17224f;font:16px/1.6 -apple-system,system-ui,sans-serif;position:relative}
+main{max-width:1000px;margin:auto;padding:48px 24px 80px}
+.top{display:flex;gap:24px;align-items:center}
+.icon{width:120px;height:120px;border-radius:26px;box-shadow:0 8px 30px #17224f22;flex:none}
+h1{font-size:40px;margin:0;line-height:1.1}.dev{margin:4px 0 0;color:var(--a);font-weight:600}.sub{margin:2px 0 10px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:#33406b}
+.cta{margin:28px 0 8px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn{background:#ffcf3f;color:#17224f;font-weight:700;padding:13px 30px;border-radius:999px;text-decoration:none}
+.soon{color:var(--mut);font-size:14px;border:1px dashed var(--line);border-radius:999px;padding:8px 16px}
+.dlnote{flex-basis:100%;margin:0;color:var(--mut);font-size:13px}
+.gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 0 10px;margin:0 -24px;padding-left:24px;padding-right:24px}
+.shot{flex:none;scroll-snap-align:start;text-decoration:none;color:var(--mut);font-size:13px}
+.shot img{display:block;height:420px;width:auto;border-radius:12px;border:1px solid var(--line);background:#fff}
+.shot span{display:block;margin-top:6px}
+.hint{color:#56607f;font-size:12px;margin:0}
+section{margin-top:40px}h2{font-size:22px;margin:0 0 12px}
+.lead{font-size:18px;color:#17224f}
+.feats{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.feats li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.feats b{display:block;color:var(--a);margin-bottom:2px}.feats span{color:#33406b;font-size:15px}
+.safe{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.safe b{display:block}.safe span{color:var(--mut);font-size:14px}
+.steps li,.perms li{margin:6px 0;color:#33406b}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.info div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.info span{display:block;color:var(--mut);font-size:13px}
+code{background:#0f1013;border:1px solid #2a2e35;border-radius:6px;padding:2px 6px;font-size:13px;word-break:break-all}
+.muted{color:var(--mut);font-size:14px}a{color:var(--a)}
+footer{margin-top:56px;color:var(--mut);font-size:14px}
+@media(max-width:600px){.icon{width:84px;height:84px;border-radius:20px}h1{font-size:32px}.shot img{height:340px}}
+
+.lb{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;z-index:50;flex-direction:column}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:80vh;border-radius:12px;box-shadow:0 20px 60px #000;user-select:none;-webkit-user-drag:none}
+.lb .cap{margin-top:14px;color:#d9dce1;font-size:15px;text-align:center}
+.lb .cnt{color:#8a8f98;font-size:13px;margin-left:8px}
+.lb button{position:absolute;background:#1f2228cc;border:1px solid #2e323a;color:#eee;width:52px;height:52px;border-radius:50%;font-size:26px;cursor:pointer;display:grid;place-items:center}
+.lb button:hover{background:#f2b233;color:#16181c}
+.lb .x{top:18px;right:18px;font-size:22px}.lb .pv{left:18px;top:50%;transform:translateY(-50%)}.lb .nx{right:18px;top:50%;transform:translateY(-50%)}
+.lb .dots{display:flex;gap:8px;margin-top:12px}.lb .dots i{width:8px;height:8px;border-radius:50%;background:#444}.lb .dots i.on{background:#f2b233}
+.shot{cursor:zoom-in}.shot img{transition:transform .15s}.shot:hover img{transform:translateY(-3px)}
+@media(max-width:600px){.lb button.pv,.lb button.nx{display:none}}
+.faq dt{font-weight:700;margin-top:14px}.faq dd{margin:2px 0 0;color:#33406b}
+.store[hidden],.soon[hidden]{display:none}
+.shot{width:min-content}
+.lang-switch a{color:#56607f}
+</style>
 </head>
 <body>
-<header><div><img src="logo.png" alt=""><div><h1>Küp Kule: BİLSEM Hazırlık</h1><p>1, 2 ve 3. sınıf zeka soruları</p></div></div></header>
+<nav class="lang-switch"><a href="?lang=tr" data-l="tr">TR</a><a href="?lang=en" data-l="en">EN</a></nav>
 <main>
-<p><a class="b" id="ios" href="#" hidden>App Store'dan indir</a><span class="s">App Store'da yakında</span></p>
-<div class="g"><img src="img/1.jpg" alt="BİLSEM sınavına evde hazırlık" width="600" height="1304"><img src="img/2.jpg" alt="16 konu, kolaydan zora" width="600" height="1304"><img src="img/3.jpg" alt="Her konunun sesli anlatımı var" width="600" height="1304"><img src="img/4.jpg" alt="60 deneme sınavı" width="600" height="1304"><img src="img/5.jpg" alt="Günde 5 soru, her gün bir küp" width="600" height="1304"><img src="img/6.jpg" alt="Zorlandığı konuyu görün" width="600" height="1304"></div>
-<h2>Uygulamada ne var?</h2>
-<ul><li>16 konu: örüntü, döndürme, küp sayma, küp açılımı, kağıt katlama, terazi, labirent ve diğerleri</li><li>Her konunun kısa ve sesli anlatımı</li><li>Her sorudan sonra resimli çözüm</li><li>30 kısa, 30 uzun deneme sınavı</li><li>Veliye haftalık özet ve sınav gününe göre plan</li></ul>
-<p>İlk 7 çalışma günü her şey açıktır. Sonra günde 5 soru ücretsiz kalır. Tam sürüm tek ödemedir, 30 Haziran'a kadar geçerlidir, kendiliğinden yenilenmez.</p>
-<p>Reklam yok, hesap yok. Çocuğunuzun cevapları telefonunuzda kalır.</p>
-<h2 id="destek">Destek</h2>
-<p>Soru, öneri ya da hatalı soru bildirmek için: <a href="mailto:aydoganooktay@gmail.com">aydoganooktay@gmail.com</a></p>
-<dl><dt>Tam sürümü yeni telefonda nasıl açarım?</dt><dd>Aynı Apple hesabıyla Veli &gt; Tam sürüm &gt; "Satın almayı geri yükle"ye dokunun.</dd>
+<div class="tr">
+<header class="top"><img class="icon" src="logo.png" alt="">
+<div><h1>Küp Kule</h1><p class="dev">Oktay Aydogan</p><p class="sub">BİLSEM hazırlık: 1, 2 ve 3. sınıf</p><div class="chips"><span class=chip>7 gün her şey açık</span><span class=chip>Reklam yok</span><span class=chip>Hesap yok</span><span class=chip>İnternetsiz çalışır</span><span class=chip>iPhone · iPad</span></div></div></header>
+<div class="cta"><a class="btn store" data-store="ios" hidden>App Store'dan indir</a><a class="btn store" data-store="android" hidden>Google Play'den indir</a><span class="soon">App Store'da yakında</span></div>
+<div class="gallery"><a class="shot" href="img/1.jpg"><img src="img/1.jpg" alt="BİLSEM sınavına evde hazırlık" loading="lazy"><span>BİLSEM sınavına evde hazırlık</span></a>
+<a class="shot" href="img/2.jpg"><img src="img/2.jpg" alt="16 konu, kolaydan zora" loading="lazy"><span>16 konu, kolaydan zora</span></a>
+<a class="shot" href="img/3.jpg"><img src="img/3.jpg" alt="Her konunun sesli anlatımı var" loading="lazy"><span>Her konunun sesli anlatımı var</span></a>
+<a class="shot" href="img/4.jpg"><img src="img/4.jpg" alt="60 deneme sınavı" loading="lazy"><span>60 deneme sınavı</span></a>
+<a class="shot" href="img/5.jpg"><img src="img/5.jpg" alt="Günde 5 soru, her gün bir küp" loading="lazy"><span>Günde 5 soru, her gün bir küp</span></a>
+<a class="shot" href="img/6.jpg"><img src="img/6.jpg" alt="Zorlandığı konuyu görün" loading="lazy"><span>Zorlandığı konuyu görün</span></a>
+</div>
+<p class="hint">Büyütmek için tıklayın</p>
+<section><h2>Bu uygulama hakkında</h2><p class="lead">1, 2 ve 3. sınıf çocukları BİLSEM tablet sınavına evde hazırlansın diye yapıldı. Günde 5 soru, yaklaşık 5 dakika.</p><ul class="feats"><li><b>16 konu</b><span>Örüntü, döndürme, küp sayma, küp açılımı, kağıt katlama, terazi, labirent ve diğerleri.</span></li><li><b>Sesli konu anlatımı</b><span>Her konunun başında kısa ve hareketli bir anlatım var. Kadın ya da erkek sesini siz seçersiniz.</span></li><li><b>Resimli çözüm</b><span>Her sorudan sonra çözüm, resim üzerinde adım adım gösterilir.</span></li><li><b>60 deneme sınavı</b><span>30 kısa (20 soru), 30 uzun (49 soru). Yarıda kalan denemeye devam edilir.</span></li><li><b>Veli bölümü</b><span>Haftalık soru sayısı, sınav gününe göre plan ve zorlandığı konular.</span></li><li><b>Tam sürüm</b><span>Tek ödeme. 30 Haziran'a kadar geçerli, kendiliğinden yenilenmez. Almazsanız günde 5 soru ücretsiz kalır.</span></li></ul></section>
+<section><h2>Veri güvenliği</h2><div class="safe"><div><b>Cevaplar telefonunuzda</b><span>Çocuğunuzun cevapları ve sonuçları telefondan çıkmaz. Hesap ve sunucu yok.</span></div><div><b>Reklam yok</b><span>Reklam ve kullanım ölçümü yok.</span></div><div><b>Satın almalar</b><span>App Store üzerinden. Doğrulama, rastgele bir kimlikle RevenueCat üzerinden yapılır.</span></div></div><p class="muted">Ayrıntılar <a href="privacy/">gizlilik politikasında</a>.</p></section>
+<section id="destek"><h2>Destek</h2><p>Soru, öneri ya da hatalı soru bildirmek için: <a href="mailto:aydoganooktay@gmail.com">aydoganooktay@gmail.com</a></p><dl class="faq">
+<dt>Tam sürümü yeni telefonda nasıl açarım?</dt><dd>Aynı Apple hesabıyla Veli &gt; Tam sürüm &gt; "Satın almayı geri yükle"ye dokunun.</dd>
 <dt>Tam sürüm kendiliğinden yenilenir mi?</dt><dd>Hayır. 30 Haziran'da biter, yeniden para çekilmez.</dd>
-<dt>Sonuçlar yeni telefona geçer mi?</dt><dd>Yalnızca yeni telefonu eski telefonun yedeğinden kurarsanız geçer. Bizde kopyası yoktur.</dd></dl>
-<p class="muted">Küp Kule'nin Milli Eğitim Bakanlığı (MEB) ve BİLSEM'lerle bağlantısı yoktur. Sorular bize aittir, sınavda çıkmış sorular değildir. Uygulama sınavı kazanmayı garanti etmez.</p>
-<p class="muted"><a href="privacy/">Gizlilik politikası</a> · <a href="../">Oktay Aydogan</a></p>
-</main></body></html>
+<dt>Sonuçlar yeni telefona geçer mi?</dt><dd>Yalnızca yeni telefonu eski telefonun yedeğinden kurarsanız geçer. Bizde kopyası yoktur.</dd>
+<dt>Verileri nasıl silerim?</dt><dd>Uygulamayı silmeniz yeterli.</dd>
+</dl></section>
+<section><h2>Bilgi</h2><div class="info"><div><span>Platform</span><b>iPhone, iPad</b></div><div><span>Kategori</span><b>Eğitim</b></div><div><span>Dil</span><b>Türkçe</b></div><div><span>Geliştirici</span><b>Oktay Aydogan</b></div></div><p class="muted">Küp Kule'nin Milli Eğitim Bakanlığı (MEB) ve BİLSEM'lerle bağlantısı yoktur. Sorular bize aittir, sınavda çıkmış sorular değildir. Uygulama sınavı kazanmayı garanti etmez.</p></section>
+<footer><a href="privacy/">Gizlilik politikası</a> · <a href="terms/">Kullanım koşulları</a> · <a href="../">Oktay Aydoğan</a> · <a href="mailto:aydoganooktay@gmail.com">İletişim</a></footer>
+</div>
+<div class="en">
+<header class="top"><img class="icon" src="logo.png" alt="">
+<div><h1>Küp Kule</h1><p class="dev">Oktay Aydogan</p><p class="sub">BİLSEM exam practice, grades 1–3</p><div class="chips"><span class=chip>7 days fully open</span><span class=chip>No ads</span><span class=chip>No account</span><span class=chip>Works offline</span><span class=chip>iPhone · iPad</span></div></div></header>
+<div class="cta"><a class="btn store" data-store="ios" hidden>Download on the App Store</a><a class="btn store" data-store="android" hidden>Get it on Google Play</a><span class="soon">Coming soon to the App Store</span></div>
+<div class="gallery"><a class="shot" href="img/1.jpg"><img src="img/1.jpg" alt="Prepare for the BİLSEM exam at home" loading="lazy"><span>Prepare for the BİLSEM exam at home</span></a>
+<a class="shot" href="img/2.jpg"><img src="img/2.jpg" alt="16 topics, easy to hard" loading="lazy"><span>16 topics, easy to hard</span></a>
+<a class="shot" href="img/3.jpg"><img src="img/3.jpg" alt="A spoken lesson for every topic" loading="lazy"><span>A spoken lesson for every topic</span></a>
+<a class="shot" href="img/4.jpg"><img src="img/4.jpg" alt="60 practice exams" loading="lazy"><span>60 practice exams</span></a>
+<a class="shot" href="img/5.jpg"><img src="img/5.jpg" alt="5 questions a day, one cube a day" loading="lazy"><span>5 questions a day, one cube a day</span></a>
+<a class="shot" href="img/6.jpg"><img src="img/6.jpg" alt="See which topic is hard" loading="lazy"><span>See which topic is hard</span></a>
+</div>
+<p class="hint">Click to enlarge</p>
+<section><h2>About this app</h2><p class="lead">Made for grade 1–3 children in Türkiye preparing at home for the BİLSEM tablet exam (for gifted education centres). 5 questions a day, about 5 minutes. The app is in Turkish.</p><ul class="feats"><li><b>16 topics</b><span>Patterns, rotation, cube counting, cube nets, paper folding, balance scales, mazes and more.</span></li><li><b>Spoken lessons</b><span>Each topic starts with a short animated lesson. You choose a female or male voice.</span></li><li><b>Picture solutions</b><span>After every question the solution is shown step by step on the picture.</span></li><li><b>60 practice exams</b><span>30 short (20 questions) and 30 long (49 questions). An unfinished exam can be continued.</span></li><li><b>Parent area</b><span>Weekly question count, a plan based on the exam date, and the hard topics.</span></li><li><b>Full version</b><span>One payment, valid until 30 June, never renews by itself. Without it, 5 questions a day stay free.</span></li></ul></section>
+<section><h2>Data safety</h2><div class="safe"><div><b>Answers stay on the device</b><span>Your child's answers and results never leave the device. No account, no server.</span></div><div><b>No ads</b><span>No ads and no analytics.</span></div><div><b>Purchases</b><span>Through the App Store, verified by RevenueCat with a random ID.</span></div></div><p class="muted">Details in the <a href="privacy/">privacy policy</a>.</p></section>
+<section id="support"><h2>Support</h2><p>Questions, ideas or a mistake in a question: <a href="mailto:aydoganooktay@gmail.com">aydoganooktay@gmail.com</a></p><dl class="faq">
+<dt>How do I unlock the full version on a new phone?</dt><dd>With the same Apple account, tap Veli &gt; Tam sürüm &gt; "Satın almayı geri yükle" (Restore purchase).</dd>
+<dt>Does the full version renew by itself?</dt><dd>No. It ends on 30 June and you are not charged again.</dd>
+<dt>Do results move to a new phone?</dt><dd>Only if you set up the new phone from a backup of the old one. We have no copy.</dd>
+<dt>How do I delete the data?</dt><dd>Delete the app.</dd>
+</dl></section>
+<section><h2>Details</h2><div class="info"><div><span>Platform</span><b>iPhone, iPad</b></div><div><span>Category</span><b>Education</b></div><div><span>Language</span><b>Turkish</b></div><div><span>Developer</span><b>Oktay Aydogan</b></div></div><p class="muted">Küp Kule is not affiliated with the Turkish Ministry of National Education (MEB) or BİLSEM centres. The questions are our own, not past exam questions. The app does not guarantee passing the exam.</p></section>
+<footer><a href="privacy/">Privacy policy</a> · <a href="terms/">Terms of Use</a> · <a href="../">Oktay Aydoğan</a> · <a href="mailto:aydoganooktay@gmail.com">Contact</a></footer>
+</div>
+</main>
+<script>
+// Store links: fill in when the listings are live; empty = button hidden, "yakında" shown.
+(function(){
+var STORE={ios:'',android:''};
+document.querySelectorAll('.store').forEach(function(a){var u=STORE[a.dataset.store];if(u){a.href=u;a.hidden=false;}});
+document.querySelectorAll('.cta').forEach(function(c){var s=c.querySelector('.soon');if(s)s.hidden=!!c.querySelector('.store:not([hidden])');});
+})();
+</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+<button class="x" aria-label="Kapat / Close">✕</button><button class="pv" aria-label="Önceki / Previous">‹</button><button class="nx" aria-label="Sonraki / Next">›</button>
+<img alt=""><div class="cap"><span class="t"></span><span class="cnt"></span></div><div class="dots"></div></div>
+<script>
+(function(){
+var lb=document.getElementById('lb'),im=lb.querySelector('img'),t=lb.querySelector('.t'),cn=lb.querySelector('.cnt'),dots=lb.querySelector('.dots'),list=[],i=0,sx=null;
+function cur(){var l=document.documentElement.getAttribute('data-lang')||'tr';return Array.prototype.slice.call(document.querySelectorAll('.'+l+' .gallery .shot'));}
+function show(n){i=(n+list.length)%list.length;var a=list[i];im.src=a.getAttribute('href');im.alt=a.querySelector('span').textContent;t.textContent=im.alt;cn.textContent=(i+1)+' / '+list.length;
+ dots.innerHTML=list.map(function(_,k){return '<i'+(k==i?' class=on':'')+'></i>'}).join('');}
+function open(a){list=cur();lb.classList.add('on');document.body.style.overflow='hidden';show(list.indexOf(a));}
+function close(){lb.classList.remove('on');document.body.style.overflow='';}
+document.querySelectorAll('.gallery .shot').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(a)})});
+lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=function(e){e.stopPropagation();show(i-1)};lb.querySelector('.nx').onclick=function(e){e.stopPropagation();show(i+1)};
+lb.addEventListener('click',function(e){if(e.target===lb)close()});
+im.addEventListener('click',function(e){e.stopPropagation();show(i+1)});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key=='Escape')close();if(e.key=='ArrowRight')show(i+1);if(e.key=='ArrowLeft')show(i-1)});
+lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){if(sx==null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)show(i+(d<0?1:-1));sx=null});
+})();
+</script>
+</body></html>
