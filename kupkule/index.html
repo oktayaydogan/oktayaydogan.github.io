@@ -63,7 +63,7 @@ footer{margin-top:56px;color:var(--mut);font-size:14px}
 <div class="tr">
 <header class="top"><img class="icon" src="logo.png" alt="">
 <div><h1>Küp Kule</h1><p class="dev">Oktay Aydogan</p><p class="sub">BİLSEM hazırlık: 1, 2 ve 3. sınıf</p><div class="chips"><span class=chip>7 gün her şey açık</span><span class=chip>Reklam yok</span><span class=chip>Hesap yok</span><span class=chip>İnternetsiz çalışır</span><span class=chip>iPhone · iPad · Android</span></div></div></header>
-<div class="cta"><a class="btn store" data-store="ios" hidden>App Store'dan indir</a><a class="btn store" data-store="android" hidden>Google Play'den indir</a><span class="soon">App Store ve Google Play'de yakında</span></div>
+<div class="cta"><a class="btn store" data-store="ios" hidden>App Store'dan indir</a><a class="btn store" data-store="android" hidden>Google Play'den indir</a><span class="soon">Google Play'de yakında</span></div>
 <div class="gallery"><a class="shot" href="img/1.jpg"><img src="img/1.jpg" alt="BİLSEM sınavına evde hazırlık" loading="lazy"><span>BİLSEM sınavına evde hazırlık</span></a>
 <a class="shot" href="img/2.jpg"><img src="img/2.jpg" alt="16 konu, kolaydan zora" loading="lazy"><span>16 konu, kolaydan zora</span></a>
 <a class="shot" href="img/3.jpg"><img src="img/3.jpg" alt="Her konunun sesli anlatımı var" loading="lazy"><span>Her konunun sesli anlatımı var</span></a>
@@ -108,9 +108,9 @@ footer{margin-top:56px;color:var(--mut);font-size:14px}
 </div>
 </main>
 <script>
-// Store links: fill in when the listings are live; empty = button hidden, "yakında" shown.
+// Store links: fill in when the listings are live; empty = button hidden. The "yakında" note is for Google Play and goes away with its link.
 (function(){
-var STORE={ios:'',android:''};
+var STORE={ios:'https://apps.apple.com/app/id6850827597',android:''};
 document.querySelectorAll('.store').forEach(function(a){var u=STORE[a.dataset.store];if(u){a.href=u;a.hidden=false;}});
 document.querySelectorAll('.cta').forEach(function(c){var s=c.querySelector('.soon');if(s)s.hidden=!!c.querySelector('.store:not([hidden])');});
 })();
