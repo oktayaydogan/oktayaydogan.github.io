@@ -110,7 +110,7 @@ footer{margin-top:56px;color:var(--mut);font-size:14px}
 <script>
 // Store links: fill in when the listings are live; empty = button hidden. The "yakında" note is for Google Play and goes away with its link.
 (function(){
-var STORE={ios:'https://apps.apple.com/app/id6850827597',android:''};
+var STORE={ios:'https://apps.apple.com/tr/app/id6850827597',android:''};
 document.querySelectorAll('.store').forEach(function(a){var u=STORE[a.dataset.store];if(u){a.href=u;a.hidden=false;}});
 document.querySelectorAll('.cta').forEach(function(c){var s=c.querySelector('.soon');if(s)s.hidden=!!c.querySelector('.store:not([hidden])');});
 })();
