@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Davet anahtarı adresin # parçasındadır. Bu sayfa hiçbir yere istek atamaz (connect-src yok) ve kaynak yüklemez. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E1A24">
+<meta property="og:title" content="Hatim daveti">
+<meta property="og:description" content="Cüzünü Niyaz uygulamasında seç.">
+<title>Hatim daveti · Niyaz</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:#0E1A24;color:#F2ECDC;font:17px/1.5 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;padding:40px 20px}
+main{width:100%;max-width:420px}
+svg{display:block;margin:0 auto 20px}
+h1{font:600 30px/1.2 ui-serif,Georgia,"Noto Serif",serif;text-align:center}
+p{color:#AEBDB9;margin-top:10px}
+.orta{text-align:center}
+.btn{display:block;width:100%;min-height:54px;padding:13px 18px;margin-top:14px;border-radius:27px;border:1.5px solid #D9B66A;background:none;color:#D9B66A;font-family:inherit;font-size:17px;font-weight:600;line-height:1.5;text-align:center;text-decoration:none;cursor:pointer}
+.altin{background:#D9B66A;color:#13201F;margin-top:26px}
+.btn[aria-disabled=true],.btn:disabled{background:#2A3A40;border-color:#2A3A40;color:#B9C5C2;cursor:default}
+.kart{background:#15262F;border:1px solid #27424C;border-radius:20px;padding:16px;margin-top:28px}
+h2{font-size:17px;font-weight:600}
+code{display:block;margin-top:12px;font:600 17px/1.7 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.kucuk{font-size:14px}
+:focus-visible{outline:3px solid #F2ECDC;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<svg width="84" height="84" viewBox="-44 -44 88 88" fill="none" stroke="#D9B66A" stroke-width="3" aria-hidden="true"><rect x="-26" y="-26" width="52" height="52"/><rect x="-26" y="-26" width="52" height="52" transform="rotate(45)"/><circle r="7" fill="#D9B66A" stroke="none"/></svg>
+<h1 id="baslik">Hatme davetlisin</h1>
+<p class="orta" id="alt">30 cüz paylaşılıyor. Cüzünü Niyaz uygulamasında seç.</p>
+<a class="btn altin" id="ac">Niyaz’da aç</a>
+<p class="orta kucuk" id="neden" hidden></p>
+
+<div class="kart">
+<h2>Niyaz yüklü değil mi?</h2>
+<p class="kucuk">Önce uygulamayı indir, sonra bu bağlantıya yeniden dokun.</p>
+<a class="btn" id="ios" rel="noreferrer">App Store’dan indir</a>
+<a class="btn" id="android" rel="noreferrer">Google Play’den indir</a>
+</div>
+
+<div class="kart" id="kodKart">
+<h2>Bağlantı açılmıyor mu?</h2>
+<p class="kucuk">Niyaz’da Oruç, Hatim, “Kodla katıl” yolunu izle ve bu kodu gir.</p>
+<code id="kod"></code>
+<button class="btn" id="kopyala" type="button">Kodu kopyala</button>
+</div>
+<p class="kucuk orta" style="margin-top:20px">Bu kodu bilen herkes hatmi ve katılanların takma adlarını görür.</p>
+</main>
+<script>
+(function () {
+  'use strict'
+  var MAGAZA = {
+    ios: 'https://apps.apple.com/app/id6850402056',
+    // Google Play yayını açılınca: https://play.google.com/store/apps/details?id=app.niyaz
+    android: ''
+  }
+  var $ = function (id) { return document.getElementById(id) }
+  $('ios').href = MAGAZA.ios
+  if (MAGAZA.android) $('android').href = MAGAZA.android
+  else { $('android').textContent = 'Google Play’de yakında'; $('android').setAttribute('aria-disabled', 'true') }
+
+  function goster() {
+    // Yalnız beklenen biçim: 16 haneli kimlik, 26 haneli anahtar (src/kurallar.ts ile aynı).
+    var m = /^#([0-9a-hjkmnp-tv-z]{16})\.([0-9a-hjkmnp-tv-z]{25}[048cgmrw])$/.exec(location.hash.toLowerCase())
+    var ac = $('ac')
+    if (!m) {
+      $('baslik').textContent = 'Bağlantı eksik'
+      $('alt').textContent = 'Daveti gönderen kişiden bağlantıyı yeniden iste. Bağlantının tamamına dokunduğundan emin ol.'
+      ac.removeAttribute('href')
+      ac.setAttribute('aria-disabled', 'true')
+      $('neden').textContent = 'Bağlantıda hatmin kodu yok.'
+      $('neden').hidden = false
+      $('kod').textContent = 'Kod yok'
+      $('kopyala').disabled = true
+      return
+    }
+    $('baslik').textContent = 'Hatme davetlisin'
+    $('alt').textContent = '30 cüz paylaşılıyor. Cüzünü Niyaz uygulamasında seç.'
+    ac.href = 'niyaz://hatim-katil?kod=' + m[1] + '.' + m[2]
+    ac.removeAttribute('aria-disabled')
+    $('neden').hidden = true
+    var kod = (m[1] + m[2]).toUpperCase().match(/.{1,4}/g).join('-')
+    $('kod').textContent = kod
+    $('kopyala').disabled = false
+    $('kopyala').onclick = function () {
+      var b = this
+      var bitti = function () { b.textContent = 'Kopyalandı'; setTimeout(function () { b.textContent = 'Kodu kopyala' }, 2000) }
+      var olmadi = function () { getSelection().selectAllChildren($('kod')); b.textContent = 'Kodu basılı tutup kopyala' }
+      if (navigator.clipboard) navigator.clipboard.writeText(kod).then(bitti, olmadi)
+      else olmadi()
+    }
+  }
+  addEventListener('hashchange', goster)
+  goster()
+})()
+</script>
+</body>
+</html>
