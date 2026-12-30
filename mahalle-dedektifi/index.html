@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr" data-title-tr="Mahalle Dedektifi: Suçluyu Bul · Gizli eşya bulma oyunu" data-title-en="Mahalle Dedektifi: hidden object detective game">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahalle Dedektifi: Suçluyu Bul · Gizli eşya bulma oyunu</title>
+<meta name="description" content="Gizli eşyaları bul, ipuçlarını oku, suçluyu bul. 70 komik mahalle olayı. Hesap açmadan oyna. Günde 5 olay ücretsiz.">
+<link rel="canonical" href="https://oktayaydogan.github.io/mahalle-dedektifi/">
+<link rel="icon" href="img/simge.webp">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:url" content="https://oktayaydogan.github.io/mahalle-dedektifi/">
+<meta property="og:title" content="Mahalle Dedektifi: Suçluyu Bul · Gizli eşya bulma oyunu"><meta property="og:description" content="Gizli eşyaları bul, ipuçlarını oku, suçluyu bul. 70 komik mahalle olayı. Hesap açmadan oyna. Günde 5 olay ücretsiz.">
+<meta property="og:image" content="https://oktayaydogan.github.io/mahalle-dedektifi/img/kapak.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Mahalle Dedektifi: Suçluyu Bul", "description": "Gizli eşyaları bul, ipuçlarını oku, suçluyu bul. 70 komik mahalle olayı. Hesap açmadan oyna. Günde 5 olay ücretsiz.", "applicationCategory": "GameApplication", "operatingSystem": "iOS, Android", "inLanguage": "tr", "url": "https://oktayaydogan.github.io/mahalle-dedektifi/", "image": "https://oktayaydogan.github.io/mahalle-dedektifi/img/kapak.jpg", "author": {"@type": "Person", "name": "Oktay Aydogan"}}</script>
+<script src="../lang.js"></script>
+<link rel="stylesheet" href="../lang.css">
+<style>
+:root{color-scheme:light;--a:#0f5c66;--bg:#fff;--card:#fff8e4;--line:#ecdcb4;--mut:#6a5648}
+body{margin:0;background:var(--bg);color:#3b2218;font:16px/1.6 -apple-system,system-ui,sans-serif;position:relative}
+main{max-width:1000px;margin:auto;padding:48px 24px 80px}
+.top{display:flex;gap:24px;align-items:center}
+.icon{width:120px;height:120px;border-radius:26px;box-shadow:0 8px 30px #3b221822;flex:none}
+h1{font-size:40px;margin:0;line-height:1.1}.dev{margin:4px 0 0;color:var(--a);font-weight:600}.sub{margin:2px 0 10px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:#54402f}
+.cta{margin:28px 0 8px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn{background:#ffc53d;color:#3b2218;font-weight:700;padding:13px 30px;border-radius:999px;text-decoration:none}
+.soon{color:var(--mut);font-size:14px;border:1px dashed var(--line);border-radius:999px;padding:8px 16px}
+.dlnote{flex-basis:100%;margin:0;color:var(--mut);font-size:13px}
+.gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;padding:18px 0 10px;margin:0 -24px;padding-left:24px;padding-right:24px}
+.shot{flex:none;scroll-snap-align:start;text-decoration:none;color:var(--mut);font-size:13px}
+.shot img{display:block;height:420px;width:auto;border-radius:12px;border:1px solid var(--line);background:#fff}
+.shot span{display:block;margin-top:6px}
+.hint{color:#6a5648;font-size:12px;margin:0}
+section{margin-top:40px}h2{font-size:22px;margin:0 0 12px}
+.lead{font-size:18px;color:#3b2218}
+.feats{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.feats li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.feats b{display:block;color:var(--a);margin-bottom:2px}.feats span{color:#54402f;font-size:15px}
+.safe{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.safe b{display:block}.safe span{color:var(--mut);font-size:14px}
+.steps li,.perms li{margin:6px 0;color:#54402f}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.info div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.info span{display:block;color:var(--mut);font-size:13px}
+code{background:#0f1013;border:1px solid #2a2e35;border-radius:6px;padding:2px 6px;font-size:13px;word-break:break-all}
+.muted{color:var(--mut);font-size:14px}a{color:var(--a)}
+footer{margin-top:56px;color:var(--mut);font-size:14px}
+@media(max-width:600px){.icon{width:84px;height:84px;border-radius:20px}h1{font-size:32px}.shot img{height:340px}}
+
+.lb{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;z-index:50;flex-direction:column}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:80vh;border-radius:12px;box-shadow:0 20px 60px #000;user-select:none;-webkit-user-drag:none}
+.lb .cap{margin-top:14px;color:#d9dce1;font-size:15px;text-align:center}
+.lb .cnt{color:#8a8f98;font-size:13px;margin-left:8px}
+.lb button{position:absolute;background:#1f2228cc;border:1px solid #2e323a;color:#eee;width:52px;height:52px;border-radius:50%;font-size:26px;cursor:pointer;display:grid;place-items:center}
+.lb button:hover{background:#f2b233;color:#16181c}
+.lb .x{top:18px;right:18px;font-size:22px}.lb .pv{left:18px;top:50%;transform:translateY(-50%)}.lb .nx{right:18px;top:50%;transform:translateY(-50%)}
+.lb .dots{display:flex;gap:8px;margin-top:12px}.lb .dots i{width:8px;height:8px;border-radius:50%;background:#444}.lb .dots i.on{background:#f2b233}
+.shot{cursor:zoom-in}.shot img{transition:transform .15s}.shot:hover img{transform:translateY(-3px)}
+@media(max-width:600px){.lb button.pv,.lb button.nx{display:none}}
+.faq dt{font-weight:700;margin-top:14px}.faq dd{margin:2px 0 0;color:#54402f}
+.store[hidden],.soon[hidden]{display:none}
+.shot{width:min-content}
+.lang-switch a{color:#6a5648}
+</style>
+</head>
+<body>
+<nav class="lang-switch"><a href="?lang=tr" data-l="tr">TR</a><a href="?lang=en" data-l="en">EN</a></nav>
+<main>
+<div class="tr">
+<header class="top"><img class="icon" src="img/simge.webp" width="120" height="120" alt="">
+<div><h1>Mahalle Dedektifi</h1><p class="dev">Oktay Aydogan</p><p class="sub">Gizli eşya bulma oyunu</p><div class="chips"><span class=chip>70 komik olay</span><span class=chip>Hesap açmak yok</span><span class=chip>İnternetsiz oynanır</span><span class=chip>iPhone · Android</span></div></div></header>
+<div class="cta"><a class="btn store" data-store="ios" hidden>App Store'dan indir</a><a class="btn store" data-store="android" hidden>Google Play'den indir</a><span class="soon">App Store ve Google Play'de yakında</span></div>
+<div class="gallery"><a class="shot" href="img/1.jpg"><img src="img/1.jpg" width="600" height="1304" alt="Pastayı kim yedi? Sen bul." loading="lazy"><span>Pastayı kim yedi? Sen bul.</span></a>
+<a class="shot" href="img/2.jpg"><img src="img/2.jpg" width="600" height="1304" alt="Resimde saklı eşyaları bul" loading="lazy"><span>Resimde saklı eşyaları bul</span></a>
+<a class="shot" href="img/3.jpg"><img src="img/3.jpg" width="600" height="1304" alt="İpucu mu, şaşırtmaca mı?" loading="lazy"><span>İpucu mu, şaşırtmaca mı?</span></a>
+<a class="shot" href="img/4.jpg"><img src="img/4.jpg" width="600" height="1304" alt="Şüphelileri tek tek ele" loading="lazy"><span>Şüphelileri tek tek ele</span></a>
+<a class="shot" href="img/5.jpg"><img src="img/5.jpg" width="600" height="1304" alt="Kim ne dedi? Sözleri oku" loading="lazy"><span>Kim ne dedi? Sözleri oku</span></a>
+<a class="shot" href="img/6.jpg"><img src="img/6.jpg" width="600" height="1304" alt="70 komik olay, 5 ayrı yer" loading="lazy"><span>70 komik olay, 5 ayrı yer</span></a>
+</div>
+<p class="hint">Büyütmek için tıklayın</p>
+<section><h2>Bu oyun hakkında</h2><p class="lead">Düğün pastasını kim yedi? Davulun tokmağını kim aldı? Resimdeki gizli eşyaları bul, ipuçlarını oku ve suçluyu bul.</p><ul class="feats"><li><b>70 komik mahalle olayı</b><span>Pasta, davul, kedi, balon. Ölüm ve kan yok.</span></li><li><b>Beş yer</b><span>Avlu, apartman, çay bahçesi, okul ve sokak.</span></li><li><b>Altı şüpheli</b><span>Muhtar, kasap, çaycı, terzi ve diğerleri. Her olayda biri suçlu.</span></li><li><b>İpucu mu, şaşırtmaca mı?</b><span>Her eşya ipucu değil. Bazıları seni güldürmek için orada.</span></li><li><b>Günde 5 olay ücretsiz</b><span>Başladığın olayı istediğin kadar yeniden oynarsın.</span></li><li><b>Tam sürüm</b><span>Bir kez ödersin, abonelik yok. Türkiye'de 99,99 TL. Günlük sınır kalkar, istediğin kadar yardım alırsın.</span></li></ul></section>
+<section><h2>Nasıl oynanır</h2><ul class="steps"><li>Büyük resmi kaydır, saklı eşyaları bul.</li><li>İpuçlarını oku.</li><li>Şüphelilerin sözlerine bak.</li><li>Uymayanları ele.</li><li>Suçluyu seç. İlk seferde ve yardım almadan yakalarsan 3 yıldız alırsın.</li></ul></section>
+<section><h2>Veri güvenliği</h2><div class="safe"><div><b>Kaydın telefonunda</b><span>Oyun kaydın telefonundan bize gelmez. Hesap ve sunucu yok.</span></div><div><b>Adını sormayız</b><span>Ad, e-posta ve telefon numarası istemeyiz.</span></div><div><b>Satın almalar</b><span>App Store veya Google Play üzerinden. Android'de Google Play'in satın alma sistemi, oyun açılınca telefon modeli gibi teknik bilgileri Google'a gönderir. Satın alma yapmasan da gönderir.</span></div></div><p class="muted">Ayrıntılar <a href="privacy/">gizlilik politikasında</a>.</p></section>
+<section id="destek"><h2>Destek</h2><p>Soru, öneri ya da hata için: <a href="mailto:aydoganooktay@gmail.com">aydoganooktay@gmail.com</a></p><dl class="faq">
+<dt>Oyun ücretsiz mi?</dt><dd>Evet, günde 5 olaya ücretsiz başlarsın. Tam sürümü almadan da bütün olayları oynayabilirsin.</dd>
+<dt>İnternet gerekli mi?</dt><dd>Oynamak için gerekmez. Tam sürümü satın alırken ya da geri yüklerken gerekir.</dd>
+<dt>Takılırsam ne yapabilirim?</dt><dd>Yardım düğmesine dokun. Her olayda 2 yardım ücretsiz.</dd>
+<dt>Tam sürümü yeni telefonda nasıl açarım?</dt><dd>Aynı Apple veya Google hesabıyla Ayarlar &gt; Tam sürüm &gt; "Satın almayı geri yükle"ye dokun.</dd>
+<dt>Oyun kaydım yeni telefona geçer mi?</dt><dd>Yalnız yeni telefonu eski telefonun yedeğinden kurarsan geçebilir. Bizde kopyası yok.</dd>
+<dt>Kaydımı nasıl silerim?</dt><dd>Uygulamayı silmen yeterli.</dd>
+</dl></section>
+<section><h2>Bilgi</h2><div class="info"><div><span>Platform</span><b>iPhone, Android (yakında)</b></div><div><span>Kategori</span><b>Oyun, Bulmaca</b></div><div><span>Dil</span><b>Türkçe</b></div><div><span>Yaş</span><b>13 ve üstü</b></div><div><span>Geliştirici</span><b>Oktay Aydogan</b></div></div></section>
+<footer><a href="privacy/">Gizlilik politikası</a> · <a href="terms/">Kullanım şartları</a> · <a href="../">Oktay Aydoğan</a> · <a href="mailto:aydoganooktay@gmail.com">İletişim</a></footer>
+</div>
+<div class="en" lang="en">
+<header class="top"><img class="icon" src="img/simge.webp" width="120" height="120" alt="">
+<div><h1>Mahalle Dedektifi</h1><p class="dev">Oktay Aydogan</p><p class="sub">Hidden object detective game</p><div class="chips"><span class=chip>70 funny cases</span><span class=chip>No account</span><span class=chip>Works offline</span><span class=chip>iPhone · Android</span></div></div></header>
+<div class="cta"><a class="btn store" data-store="ios" hidden>Download on the App Store</a><a class="btn store" data-store="android" hidden>Get it on Google Play</a><span class="soon">Coming soon to the App Store and Google Play</span></div>
+<div class="gallery"><a class="shot" href="img/1.jpg"><img src="img/1.jpg" width="600" height="1304" alt="Who ate the cake? You find out." loading="lazy"><span>Who ate the cake? You find out.</span></a>
+<a class="shot" href="img/2.jpg"><img src="img/2.jpg" width="600" height="1304" alt="Find the hidden objects" loading="lazy"><span>Find the hidden objects</span></a>
+<a class="shot" href="img/3.jpg"><img src="img/3.jpg" width="600" height="1304" alt="A clue or a trick?" loading="lazy"><span>A clue or a trick?</span></a>
+<a class="shot" href="img/4.jpg"><img src="img/4.jpg" width="600" height="1304" alt="Rule out the suspects one by one" loading="lazy"><span>Rule out the suspects one by one</span></a>
+<a class="shot" href="img/5.jpg"><img src="img/5.jpg" width="600" height="1304" alt="Who said what? Read their words" loading="lazy"><span>Who said what? Read their words</span></a>
+<a class="shot" href="img/6.jpg"><img src="img/6.jpg" width="600" height="1304" alt="70 funny cases, 5 places" loading="lazy"><span>70 funny cases, 5 places</span></a>
+</div>
+<p class="hint">Click to enlarge</p>
+<section><h2>About this game</h2><p class="lead">Who ate the wedding cake? Who took the drumstick? Find the hidden objects, read the clues and catch the culprit. The game is in Turkish.</p><ul class="feats"><li><b>70 funny neighbourhood cases</b><span>Cake, drums, cats and balloons. No death, no blood.</span></li><li><b>Five places</b><span>A courtyard, an apartment building, a tea garden, a school and a street.</span></li><li><b>Six suspects</b><span>The headman, the butcher, the tea seller, the tailor and more. One of them did it.</span></li><li><b>A clue or a trick?</b><span>Not every object is a clue. Some are there to make you laugh.</span></li><li><b>5 free cases a day</b><span>Replay any case you have started as often as you like.</span></li><li><b>Full version</b><span>One payment, no subscription. 99.99 TL in Türkiye. No daily limit and as much help as you want.</span></li></ul></section>
+<section><h2>How to play</h2><ul class="steps"><li>Move around the big picture and find the hidden objects.</li><li>Read the clues.</li><li>Check what the suspects say.</li><li>Rule out the ones that do not fit.</li><li>Pick the culprit. Get it right first time without help for 3 stars.</li></ul></section>
+<section><h2>Data safety</h2><div class="safe"><div><b>Saved on your phone</b><span>Your progress is never sent to us. No account, no server.</span></div><div><b>We don't ask your name</b><span>No name, email or phone number.</span></div><div><b>Purchases</b><span>Through the App Store or Google Play. On Android, the Google Play billing system sends technical information such as the phone model to Google when the game opens, even if you buy nothing.</span></div></div><p class="muted">Details in the <a href="privacy/">privacy policy</a>.</p></section>
+<section id="support"><h2>Support</h2><p>Questions, ideas or a problem: <a href="mailto:aydoganooktay@gmail.com">aydoganooktay@gmail.com</a></p><dl class="faq">
+<dt>Is the game free?</dt><dd>Yes, you can start 5 cases a day for free. You can play every case without the full version.</dd>
+<dt>Do I need the internet?</dt><dd>Not to play. You need it to buy or restore the full version.</dd>
+<dt>What if I get stuck?</dt><dd>Tap the help button. Each case has 2 free helps.</dd>
+<dt>How do I unlock the full version on a new phone?</dt><dd>With the same Apple or Google account, tap Ayarlar &gt; Tam sürüm &gt; "Satın almayı geri yükle" (Restore purchase).</dd>
+<dt>Does my progress move to a new phone?</dt><dd>It can, only if you set up the new phone from a backup of the old one. We have no copy.</dd>
+<dt>How do I delete my data?</dt><dd>Delete the app.</dd>
+</dl></section>
+<section><h2>Details</h2><div class="info"><div><span>Platform</span><b>iPhone, Android (soon)</b></div><div><span>Category</span><b>Games, Puzzle</b></div><div><span>Language</span><b>Turkish</b></div><div><span>Age</span><b>13 and over</b></div><div><span>Developer</span><b>Oktay Aydogan</b></div></div></section>
+<footer><a href="privacy/">Privacy policy</a> · <a href="terms/">Terms of Use</a> · <a href="../">Oktay Aydoğan</a> · <a href="mailto:aydoganooktay@gmail.com">Contact</a></footer>
+</div>
+</main>
+<script>
+// Store links: fill in when the listings are live; empty = button hidden, "yakında" shown.
+(function(){
+var STORE={ios:'',android:''};
+document.querySelectorAll('.store').forEach(function(a){var u=STORE[a.dataset.store];if(u){a.href=u;a.hidden=false;}});
+document.querySelectorAll('.cta').forEach(function(c){var s=c.querySelector('.soon');if(s)s.hidden=!!c.querySelector('.store:not([hidden])');});
+})();
+</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+<button class="x" aria-label="Kapat / Close">✕</button><button class="pv" aria-label="Önceki / Previous">‹</button><button class="nx" aria-label="Sonraki / Next">›</button>
+<img alt=""><div class="cap"><span class="t"></span><span class="cnt"></span></div><div class="dots"></div></div>
+<script>
+(function(){
+var lb=document.getElementById('lb'),im=lb.querySelector('img'),t=lb.querySelector('.t'),cn=lb.querySelector('.cnt'),dots=lb.querySelector('.dots'),list=[],i=0,sx=null;
+function cur(){var l=document.documentElement.getAttribute('data-lang')||'tr';return Array.prototype.slice.call(document.querySelectorAll('.'+l+' .gallery .shot'));}
+function show(n){i=(n+list.length)%list.length;var a=list[i];im.src=a.getAttribute('href');im.alt=a.querySelector('span').textContent;t.textContent=im.alt;cn.textContent=(i+1)+' / '+list.length;
+ dots.innerHTML=list.map(function(_,k){return '<i'+(k==i?' class=on':'')+'></i>'}).join('');}
+function open(a){list=cur();lb.classList.add('on');document.body.style.overflow='hidden';show(list.indexOf(a));}
+function close(){lb.classList.remove('on');document.body.style.overflow='';}
+document.querySelectorAll('.gallery .shot').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(a)})});
+lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=function(e){e.stopPropagation();show(i-1)};lb.querySelector('.nx').onclick=function(e){e.stopPropagation();show(i+1)};
+lb.addEventListener('click',function(e){if(e.target===lb)close()});
+im.addEventListener('click',function(e){e.stopPropagation();show(i+1)});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key=='Escape')close();if(e.key=='ArrowRight')show(i+1);if(e.key=='ArrowLeft')show(i-1)});
+lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){if(sx==null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)show(i+(d<0?1:-1));sx=null});
+})();
+</script>
+</body></html>
